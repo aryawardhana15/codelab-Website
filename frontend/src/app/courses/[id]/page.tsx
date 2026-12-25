@@ -319,12 +319,12 @@ export default function CourseDetailPage() {
                           </div>
                           <div className="flex items-center gap-3 text-sm text-gray-600">
                             <CheckCircle className="w-4 h-4 text-green-500" />
-                            <span>Sertifikat penyelesaian</span>
+                            <span>Kuis dan proyek akhir</span>
                           </div>
                           <div className="flex items-center gap-3 text-sm text-gray-600">
                             <CheckCircle className="w-4 h-4 text-green-500" />
                             <span>
-                              {course.materialsCount || 0} Materi video & teks
+                              {course.materialsCount || 0} materi
                             </span>
                           </div>
                         </div>

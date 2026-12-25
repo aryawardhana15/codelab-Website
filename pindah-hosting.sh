@@ -22,6 +22,10 @@ read -rsp "Tempel connection string Neon di sini (tidak akan terlihat), lalu Ent
 export TUJUAN
 if [ "${LEWATI_DATA:-}" != "ya" ]; then bash database/pindah-ke-neon.sh; fi
 
+echo "=== MATERI ==="
+docker run --rm -v "$PWD/frontend":/kode -v codelab-npm:/root/.npm -w /kode node:22 npm ci --no-audit --no-fund --silent
+docker run --rm -e DATABASE_URL="$TUJUAN" -v "$PWD/frontend":/kode -w /kode node:22 node scripts/isi-materi.mjs
+
 echo "=== NETLIFY ==="
 if ! grep -qs '"token": *"' "$SIMPAN/config.json"; then
   echo "Buka alamat yang muncul di bawah, lalu klik Authorize."

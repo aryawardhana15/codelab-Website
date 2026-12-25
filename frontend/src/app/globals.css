@@ -436,3 +436,14 @@
   .labu-cairan { transition: none; }
   html { scroll-behavior: auto !important; }
 }
+
+/* Warna kode di materi */
+.hljs-keyword, .hljs-selector-tag, .hljs-tag .hljs-name, .hljs-built_in { color: #FFC52E; }
+.hljs-string, .hljs-attr-value { color: #8FE3A9; }
+.hljs-number, .hljs-literal, .hljs-type { color: #FFA56B; }
+.hljs-comment { color: #B9AE96; font-style: italic; }
+.hljs-title, .hljs-attr, .hljs-attribute, .hljs-selector-class, .hljs-selector-id, .hljs-property { color: #8CC8FF; }
+.hljs-tag, .hljs-punctuation, .hljs-operator { color: #E9DDBF; }
+
+.font-code { font-variant-ligatures: none; }
+.prose li::marker { color: #000; }

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Aset, { type NamaAset } from '@/components/aset/Aset';
 import Jendela from '@/components/aset/Jendela';
 
@@ -29,6 +30,11 @@ const fitur: { nama: string; isi: string; aset: NamaAset; lebar: string; warna: 
     lebar: 'w-36',
     warna: 'bg-[#C9F2D6]',
   },
+];
+
+const kursus = [
+  'Basic Coding dengan Python', 'Web Development', 'Java dasar', 'Data Analytics', 'Machine Learning', 'AI untuk Pelajar',
+  'AI Agent tanpa coding', 'UI/UX Design', 'Cyber Security', 'Digital Business', 'Tech Career',
 ];
 
 export default function StudioSection() {
@@ -96,6 +102,17 @@ export default function StudioSection() {
               </li>
             ))}
           </ul>
+
+          <div className="kotak relative mt-12 bg-[#FFC52E] p-6 sm:p-9 lg:pr-72">
+            <h3 className="font-display text-3xl font-normal uppercase tracking-wide sm:text-4xl">11 kursus, dari nol sampai punya proyek</h3>
+            <ul className="mt-5 flex flex-wrap gap-2.5">
+              {kursus.map((k) => (
+                <li key={k} className="rounded-lg border-2 border-black bg-white px-3.5 py-1.5 font-semibold">{k}</li>
+              ))}
+            </ul>
+            <Link href="/register" className="tombol mt-7 bg-[#1FA971] text-white">Mulai belajar gratis</Link>
+            <Aset nama="folder-ai" className="apung absolute -right-2 bottom-6 hidden w-64 lg:block" />
+          </div>
         </div>
       </section>
     </>

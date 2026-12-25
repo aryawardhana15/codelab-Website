@@ -7,6 +7,7 @@ import { addXP, updateMissionProgress } from './gamificationService';
 interface CreateMaterialInput {
   course_id: number;
   title: string;
+  chapter?: string;
   description?: string;
   content?: string;
   video_url?: string;
@@ -18,6 +19,7 @@ interface CreateMaterialInput {
 
 interface UpdateMaterialInput {
   title?: string;
+  chapter?: string;
   description?: string;
   content?: string;
   video_url?: string;
@@ -61,7 +63,7 @@ export const getMaterialsByCourse = async (
 ) => {
   const materials = await Material.findAll({
     where: { course_id: courseId, is_deleted: false },
-    order: [['order_index', 'ASC']],
+    order: [['order_index', 'ASC'], ['id', 'ASC']],
   });
 
   // Check if requesting user is the mentor (to decide whether to show content of locked materials)
@@ -96,23 +98,17 @@ export const getMaterialsByCourse = async (
 
   // If user is provided, get progress for each material
   if (userId) {
-    const materialsWithProgress = await Promise.all(
-      materials.map(async (material) => {
-        const progress = await MaterialProgress.findOne({
-          where: {
-            user_id: userId,
-            material_id: material.id,
-          },
-        });
+    const progress = await MaterialProgress.findAll({
+      where: { user_id: userId, material_id: materials.map((m) => m.id) },
+    });
+    const perMateri = new Map(progress.map((p) => [p.material_id, p]));
 
-        return processMaterial(material, {
-          is_completed: progress?.is_completed || false,
-          completed_at: progress?.completed_at || null,
-        });
+    return materials.map((material) =>
+      processMaterial(material, {
+        is_completed: perMateri.get(material.id)?.is_completed || false,
+        completed_at: perMateri.get(material.id)?.completed_at || null,
       }),
     );
-
-    return materialsWithProgress;
   }
 
   return materials.map((m) => processMaterial(m));

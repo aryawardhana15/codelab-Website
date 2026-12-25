@@ -2,6 +2,7 @@ export interface Material {
   id: number;
   course_id: number;
   title: string;
+  chapter?: string | null;
   description?: string;
   content?: string;
   video_url?: string;
@@ -17,6 +18,7 @@ export interface Material {
 export interface CreateMaterialInput {
   course_id: number;
   title: string;
+  chapter?: string | null;
   description?: string;
   content?: string;
   video_url?: string;

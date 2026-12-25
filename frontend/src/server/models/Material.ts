@@ -5,6 +5,7 @@ interface MaterialAttributes {
   id: number;
   course_id: number;
   title: string;
+  chapter?: string | null;
   description?: string;
   content?: string;
   video_url?: string;
@@ -29,6 +30,7 @@ class Material
   public id!: number;
   public course_id!: number;
   public title!: string;
+  public chapter?: string | null;
   public description?: string;
   public content?: string;
   public video_url?: string;
@@ -59,6 +61,10 @@ Material.init(
     title: {
       type: DataTypes.STRING(255),
       allowNull: false,
+    },
+    chapter: {
+      type: DataTypes.STRING(120),
+      allowNull: true,
     },
     description: {
       type: DataTypes.TEXT,

@@ -6,14 +6,15 @@ import toast from 'react-hot-toast';
 import api from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 import Navbar from '@/components/Navbar';
-import ReactMarkdown from 'react-markdown';
+import IsiMateri, { ambilDaftarIsi, menitBaca } from '@/components/materi/IsiMateri';
+import Aset from '@/components/aset/Aset';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import AIPracticeModal from '@/components/AIPracticeModal';
 import { Material } from '@/types/material';
 import { Course } from '@/types/course';
 import {
   ChevronLeft, ChevronRight, PlayCircle, FileText, CheckCircle,
-  MessageSquare, Layout, Sparkles, Download, ArrowLeft, Trophy, Lock
+  MessageSquare, Layout, Sparkles, Download, ArrowLeft, Lock, Check
 } from 'lucide-react';
 
 export default function LearnCoursePage() {
@@ -191,8 +192,8 @@ export default function LearnCoursePage() {
         setMaterials(updatedMaterials);
         if (currentMaterialIndex < materials.length - 1) {
           setTimeout(() => {
-            setCurrentMaterialIndex(currentMaterialIndex + 1);
-          }, 1500);
+            pilihMateri(currentMaterialIndex + 1);
+          }, 1200);
         }
       }
     } catch (error: any) {
@@ -204,15 +205,20 @@ export default function LearnCoursePage() {
 
 
 
+  const pilihMateri = (index: number) => {
+    setCurrentMaterialIndex(index);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
   const handlePrevious = () => {
     if (currentMaterialIndex > 0) {
-      setCurrentMaterialIndex(currentMaterialIndex - 1);
+      pilihMateri(currentMaterialIndex - 1);
     }
   };
 
   const handleNext = () => {
     if (currentMaterialIndex < materials.length - 1) {
-      setCurrentMaterialIndex(currentMaterialIndex + 1);
+      pilihMateri(currentMaterialIndex + 1);
     }
   };
 
@@ -259,6 +265,15 @@ export default function LearnCoursePage() {
 
   if (!currentMaterial) return null;
 
+  // Materi dikelompokkan per bab, urutannya mengikuti urutan materi.
+  const bab: { nama: string; isi: { material: Material; index: number }[] }[] = [];
+  materials.forEach((material, index) => {
+    const nama = material.chapter || '';
+    if (!bab.length || bab[bab.length - 1].nama !== nama) bab.push({ nama, isi: [] });
+    bab[bab.length - 1].isi.push({ material, index });
+  });
+  const daftarIsi = currentMaterial.content ? ambilDaftarIsi(currentMaterial.content) : [];
+
   const completedCount = materials.filter(m => m.is_completed).length;
   const progressPercentage = Math.round((completedCount / materials.length) * 100);
 
@@ -269,7 +284,7 @@ export default function LearnCoursePage() {
         <Navbar />
 
         {/* Top Bar - Progress & Title */}
-        <div className="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-sm">
+        <div className="bg-white border-b border-gray-100 sticky top-[67px] z-40">
           <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button
@@ -315,8 +330,8 @@ export default function LearnCoursePage() {
           <div className="flex flex-col lg:flex-row gap-8 items-start">
 
             {/* Sidebar - Material List */}
-            <div className="w-full lg:w-80 flex-shrink-0 order-2 lg:order-1">
-              <div className="bg-white rounded-2xl shadow-keras border-2 border-black overflow-hidden sticky top-24">
+            <div className="w-full lg:w-[21rem] flex-shrink-0 self-stretch order-2 lg:order-1">
+              <div className="bg-white rounded-2xl shadow-keras border-2 border-black overflow-hidden lg:sticky lg:top-[9.5rem]">
                 <div className="p-4 border-b border-gray-100 bg-gray-50/50">
                   <h2 className="font-bold text-gray-900 flex items-center gap-2">
                     <Layout className="w-4 h-4 text-primary" />
@@ -324,69 +339,56 @@ export default function LearnCoursePage() {
                   </h2>
                 </div>
                 <div className="max-h-[calc(100vh-250px)] overflow-y-auto p-2 scrollbar-thin scrollbar-thumb-gray-200">
-                  {materials.map((material, index) => (
-                    <button
-                      key={material.id}
-                      onClick={() => setCurrentMaterialIndex(index)}
-                      className={`w-full text-left p-3 rounded-xl mb-1 transition-all duration-200 flex items-start gap-3 group ${index === currentMaterialIndex
-                        ? 'bg-primary-50 border border-primary-100 shadow-sm'
-                        : 'hover:bg-gray-50 border border-transparent'
-                        }`}
-                    >
-                      <div className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold border ${material.is_completed
-                        ? 'bg-success text-white border-success'
-                        : material.is_locked && !(material as any).session_unlocked
-                          ? 'bg-gray-100 text-gray-500 border-gray-200'
-                          : index === currentMaterialIndex
-                            ? 'bg-primary text-white border-primary'
-                            : 'bg-gray-100 text-gray-500 border-gray-200'
-                        }`}>
-                        {material.is_completed ? (
-                          <CheckCircle className="w-3 h-3" />
-                        ) : material.is_locked && !(material as any).session_unlocked ? (
-                          <Lock className="w-3 h-3" />
-                        ) : (
-                          index + 1
-                        )}
-                      </div>
-                      <div>
-                        <p className={`text-sm font-medium line-clamp-2 ${index === currentMaterialIndex ? 'text-primary-900' : 'text-gray-700'
-                          }`}>
-                          {material.title}
-                        </p>
-                        <div className="flex items-center gap-2 mt-1">
-                          <span className="text-[10px] text-gray-400 capitalize flex items-center gap-1">
-                            {material.video_url ? <PlayCircle className="w-3 h-3" /> : <FileText className="w-3 h-3" />}
-                            {material.video_url ? 'Video' : 'Materi'}
-                            {material.is_locked && <span className="flex items-center gap-0.5 text-xs ml-1"><Lock className="w-2.5 h-2.5" /> Terkunci</span>}
-                          </span>
-                        </div>
-                      </div>
-                    </button>
-                  ))}
+                  {bab.map((b) => {
+                    const selesai = b.isi.filter(({ material }) => material.is_completed).length;
+                    return (
+                      <details key={b.nama || 'semua'} open={!b.nama || b.isi.some(({ index }) => index === currentMaterialIndex)} className="group/bab mb-2">
+                        <summary className={`flex cursor-pointer list-none items-center gap-2 rounded-lg border-2 border-black bg-[#FFE9A8] px-3 py-2.5 ${b.nama ? '' : 'hidden'}`}>
+                          <span className="flex-1 font-bold leading-snug">{b.nama}</span>
+                          <span className="text-sm tabular-nums">{selesai}/{b.isi.length}</span>
+                          <ChevronRight className="h-4 w-4 shrink-0 transition-transform group-open/bab:rotate-90" aria-hidden="true" />
+                        </summary>
+                        <ol className="py-1.5">
+                          {b.isi.map(({ material, index }) => {
+                            const aktif = index === currentMaterialIndex;
+                            const terkunci = material.is_locked && !(material as any).session_unlocked;
+                            return (
+                              <li key={material.id}>
+                                <button
+                                  onClick={() => pilihMateri(index)}
+                                  aria-current={aktif ? 'true' : undefined}
+                                  className={`flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left text-[15px] leading-snug ${aktif ? 'bg-black text-white' : 'hover:bg-black/5'}`}
+                                >
+                                  <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${material.is_completed ? 'border-[#1FA971] bg-[#1FA971] text-white' : aktif ? 'border-white' : 'border-black/50'}`}>
+                                    {material.is_completed ? <Check className="h-3 w-3" aria-label="Selesai" /> : terkunci ? <Lock className="h-3 w-3" aria-label="Terkunci" /> : null}
+                                  </span>
+                                  <span className="flex-1">{material.title}</span>
+                                  {material.video_url && <PlayCircle className="mt-0.5 h-4 w-4 shrink-0" aria-label="Ada video" />}
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                      </details>
+                    );
+                  })}
                 </div>
               </div>
             </div>
 
             {/* Main Content Area */}
             <div className="flex-1 w-full order-1 lg:order-2 min-w-0">
-              <div className="bg-white rounded-3xl shadow-keras border-2 border-black overflow-hidden">
+              <div className="bg-white rounded-3xl shadow-keras border-[3px] border-black overflow-clip">
                 {/* Content Header */}
-                <div className="p-6 md:p-8 border-b border-gray-100">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">{currentMaterial.title}</h2>
-                      {currentMaterial.description && (
-                        <p className="text-gray-600">{currentMaterial.description}</p>
-                      )}
-                    </div>
-                    {currentMaterial.is_completed && (
-                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 font-semibold text-sm shadow-sm">
-                        <CheckCircle className="w-4 h-4" />
-                        <span>Selesai</span>
-                      </div>
-                    )}
+                <div className="relative overflow-hidden border-b-[3px] border-black bg-[#FFC52E] p-6 md:p-8 md:pr-44">
+                  <Aset nama="robot-baca" className="absolute -bottom-6 right-4 hidden w-36 md:block" />
+                  <div className="flex flex-wrap items-center gap-2">
+                    {currentMaterial.chapter && <span className="rounded-lg bg-black px-3 py-1 text-sm font-semibold text-white">{currentMaterial.chapter}</span>}
+                    {currentMaterial.content && <span className="rounded-lg border-2 border-black bg-white px-3 py-0.5 text-sm font-semibold">{menitBaca(currentMaterial.content)} menit</span>}
+                    {currentMaterial.is_completed && <span className="rounded-lg border-2 border-black bg-[#1FA971] px-3 py-0.5 text-sm font-semibold text-white">Selesai</span>}
                   </div>
+                  <h2 className="mt-3 text-3xl font-bold leading-tight text-black md:text-4xl">{currentMaterial.title}</h2>
+                  {currentMaterial.description && <p className="mt-2 max-w-2xl text-lg">{currentMaterial.description}</p>}
                 </div>
 
                 {isContentLocked ? (
@@ -440,8 +442,22 @@ export default function LearnCoursePage() {
                     <div className="p-6 md:p-8 space-y-8">
                       {/* Text Content */}
                       {currentMaterial.content && (
-                        <div className="prose prose-lg max-w-none text-gray-700">
-                          <ReactMarkdown>{currentMaterial.content}</ReactMarkdown>
+                        <div className="flex justify-between gap-10">
+                          <div className="min-w-0 flex-1">
+                            <IsiMateri key={currentMaterial.id} isi={currentMaterial.content} />
+                          </div>
+                          {daftarIsi.length > 2 && (
+                            <nav aria-label="Isi materi ini" className="sticky top-40 hidden w-52 shrink-0 self-start xl:block">
+                              <p className="font-bold">Di materi ini</p>
+                              <ul className="mt-2 space-y-2 border-l-[3px] border-black pl-4 text-[15px] leading-snug">
+                                {daftarIsi.map((d) => (
+                                  <li key={d.id}>
+                                    <a href={`#${d.id}`} className="underline-offset-4 hover:underline">{d.judul}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </nav>
+                          )}
                         </div>
                       )}
 
@@ -473,7 +489,7 @@ export default function LearnCoursePage() {
                           className="flex-1 btn btn-light py-4 text-base justify-center hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200"
                         >
                           <Sparkles className="w-5 h-5 mr-2 text-indigo-500" />
-                          Belajar dan Latihan dengan AI
+                          Tanya tutor AI
                         </button>
 
                         {!currentMaterial.is_completed && (
