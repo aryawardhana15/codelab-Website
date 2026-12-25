@@ -23,6 +23,9 @@ simpan_rahasia() { # menerima baris NAMA=nilai dari stdin
   netlify env:import "$F" > /dev/null
   rm -f "$F"; echo "Rahasia tersimpan di Netlify."
 }
+pasang_paket() {
+  docker run --rm -v "$PWD/frontend":/kode -v codelab-npm:/root/.npm -w /kode node:22 npm ci --no-audit --no-fund --silent
+}
 masuk_netlify() {
   if ! grep -qs '"token": *"' "$SIMPAN/config.json"; then
     echo "Buka alamat yang muncul di bawah, lalu klik Authorize."
@@ -39,6 +42,7 @@ situs)
   masuk_netlify
   [ -f .netlify/state.json ] || netlify sites:create --name "$NAMA_SITUS" --account-slug codelab-indonesia
   printf 'JWT_SECRET=%s\nGROQ_API_KEY=%s\n' "$JWT" "$GROQ" | simpan_rahasia
+  pasang_paket
   netlify deploy --prod
   echo "=== SITUS TERPASANG, DATABASE BELUM ==="
   ;;
@@ -49,7 +53,7 @@ data)
   if [ "${LEWATI_DATA:-}" != "ya" ]; then bash database/pindah-ke-neon.sh; fi
 
   echo "=== MATERI ==="
-  docker run --rm -v "$PWD/frontend":/kode -v codelab-npm:/root/.npm -w /kode node:22 npm ci --no-audit --no-fund --silent
+  pasang_paket
   docker run --rm -e DATABASE_URL="$TUJUAN" -v "$PWD/frontend":/kode -w /kode node:22 node scripts/isi-materi.mjs
 
   echo "=== PASANG ==="
