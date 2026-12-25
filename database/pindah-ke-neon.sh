@@ -44,6 +44,9 @@ HITUNG="select table_name || ' ' || (xpath('/row/c/text()', query_to_xml('select
 A=$(dari_vps "psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -qAt -c \"$HITUNG\""); B=$(echo "$HITUNG" | ke_neon)
 if [ "$A" = "$B" ]; then echo "   Sama persis di $(echo "$A" | wc -l) tabel."; else echo "   ADA YANG BEDA:"; diff <(echo "$A") <(echo "$B") || true; exit 1; fi
 
+echo "   Menghapus akun uji beban dari database baru..."
+if SISA=$(ke_neon < database/hapus-akun-uji.sql); then echo "   Selesai, tersisa $SISA akun."; else echo "   Tidak jadi dihapus, semua akun tetap ada."; fi
+
 echo "4/4 Memeriksa akun admin dan mentor yang masih memakai password bawaan..."
 echo "create extension if not exists pgcrypto;" | ke_neon 2>/dev/null
 LEMAH="role in ('admin','mentor') and (password = crypt('admin123', password) or password = crypt('password123', password))"
