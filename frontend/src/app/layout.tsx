@@ -1,15 +1,30 @@
 import type { Metadata, Viewport } from 'next';
-import { Poppins } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { siteConfig } from '@/shared/config/site';
 import './globals.css';
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-poppins',
+const sans = localFont({
+  src: '../fonts/onest-latin-wght-normal.woff2',
+  variable: '--font-sans',
+  weight: '100 900',
   display: 'swap',
+});
+
+const display = localFont({
+  src: '../fonts/anton-latin-400-normal.woff2',
+  variable: '--font-display',
+  weight: '400',
+  display: 'swap',
+});
+
+const code = localFont({
+  src: '../fonts/fira-code-latin-400-normal.woff2',
+  variable: '--font-code',
+  weight: '400',
+  display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -48,7 +63,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'Codelab — Belajar IT, Bangun Solusi, Wujudkan Mimpi',
+        alt: siteConfig.title,
       },
     ],
   },
@@ -113,8 +128,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={poppins.variable}>
-      <body className={poppins.className}>
+    <html lang="id" className={`${sans.variable} ${display.variable} ${code.variable}`}>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

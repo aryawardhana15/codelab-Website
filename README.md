@@ -481,7 +481,7 @@ mysql -u root -p -e "CREATE DATABASE codelab_db;"
 
 ```bash
 cd backend
-npx ts-node src/utils/generatePasswordHash.ts admin123
+npx ts-node src/utils/generatePasswordHash.ts <password-baru>
 ```
 
 Copy hash yang dihasilkan.

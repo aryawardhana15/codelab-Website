@@ -2,7 +2,20 @@
 
 import { Course } from '@/types/course';
 import { useRouter } from 'next/navigation';
-import { Play, Info, UserPlus, Sparkles } from 'lucide-react';
+import Aset, { type NamaAset } from '@/components/aset/Aset';
+import { Play, Info, UserPlus } from 'lucide-react';
+
+const SAMPUL: { aset: NamaAset; warna: string }[] = [
+  { aset: 'python', warna: 'bg-[#BFE3FF]' },
+  { aset: 'folder-ai', warna: 'bg-[#C9F2D6]' },
+  { aset: 'otak', warna: 'bg-[#FFE9A8]' },
+  { aset: 'folder', warna: 'bg-[#FFD3DC]' },
+  { aset: 'robot-baca', warna: 'bg-[#E3D9FF]' },
+];
+
+/** Kursus tanpa thumbnail memakai aset Codelab: Python selalu logo Python, sisanya bergiliran. */
+const pilihSampul = (c: Course) =>
+  /python/i.test(c.title) ? SAMPUL[0] : SAMPUL[1 + (Number(c.id) % (SAMPUL.length - 1))];
 
 interface CourseCardProps {
   course: Course;
@@ -12,6 +25,7 @@ interface CourseCardProps {
 
 export default function CourseCard({ course, onEnroll, showActions = true }: CourseCardProps) {
   const router = useRouter();
+  const sampul = pilihSampul(course);
 
   const difficultyText = {
     beginner: 'Pemula',
@@ -26,9 +40,9 @@ export default function CourseCard({ course, onEnroll, showActions = true }: Cou
   };
 
   return (
-    <div className="group relative bg-white rounded-3xl overflow-hidden shadow-card hover:shadow-glow-primary transform hover:-translate-y-1 transition-all duration-500 ease-out border border-gray-100 flex flex-col h-full">
+    <div className="group relative bg-white rounded-3xl overflow-hidden shadow-keras transform hover:-translate-y-1 transition-all duration-500 ease-out border-2 border-black flex flex-col h-full">
       {/* Thumbnail */}
-      <div className="relative h-52 overflow-hidden bg-gray-100 shrink-0">
+      <div className="relative h-52 overflow-hidden border-b-2 border-black bg-gray-100 shrink-0">
         {course.thumbnail_url ? (
           <img
             src={course.thumbnail_url}
@@ -36,21 +50,18 @@ export default function CourseCard({ course, onEnroll, showActions = true }: Cou
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-primary-50 via-white to-secondary-50 flex items-center justify-center group-hover:from-primary-100 group-hover:via-white group-hover:to-secondary-100 transition-colors duration-500">
-            <span className="text-6xl opacity-30 grayscale group-hover:grayscale-0 transition-all duration-500">📚</span>
+          <div className={`flex h-full w-full items-center justify-center ${sampul.warna}`}>
+            <Aset nama={sampul.aset} className="max-h-40 w-auto pt-6" />
           </div>
         )}
 
-        {/* Gradient Overlay */}
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300"></div>
 
         {/* Price Badge */}
         <div className="absolute top-4 right-4 z-10">
-          <div className={`backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg border border-white/20 flex items-center gap-2 ${course.price > 0
-              ? 'bg-white/95 text-primary-700'
-              : 'bg-gradient-to-r from-primary to-secondary text-white'
+          <div className={`px-3 py-1.5 rounded-xl border-2 border-black flex items-center gap-2 ${course.price > 0
+              ? 'bg-white text-black'
+              : 'bg-[#1FA971] text-white'
             }`}>
-            {course.price === 0 && <Sparkles className="w-3.5 h-3.5 text-white animate-pulse" />}
             <span className="text-sm font-extrabold tracking-wide">
               {course.price > 0 ? `Rp ${Number(course.price).toLocaleString('id-ID')}` : 'GRATIS'}
             </span>
@@ -60,7 +71,7 @@ export default function CourseCard({ course, onEnroll, showActions = true }: Cou
         {/* Category Badge */}
         {course.category && (
           <div className="absolute top-4 left-4 z-10">
-            <div className="backdrop-blur-md bg-black/40 px-3.5 py-1.5 rounded-2xl border border-white/10 hover:bg-primary/90 transition-colors duration-300">
+            <div className="bg-black px-3 py-1.5 rounded-xl">
               <span className="text-xs font-bold text-white tracking-wider uppercase">
                 {course.category}
               </span>
@@ -120,7 +131,7 @@ export default function CourseCard({ course, onEnroll, showActions = true }: Cou
           <div className="flex gap-4">
             <button
               onClick={() => router.push(`/courses/${course.id}`)}
-              className="flex-1 group/btn relative overflow-hidden rounded-2xl bg-gray-50 text-gray-600 font-bold text-sm py-3.5 transition-all duration-300 hover:bg-gray-100 hover:text-gray-900 border border-gray-200 active:scale-95"
+              className="flex-1 group/btn relative overflow-hidden rounded-xl bg-white text-black font-bold text-sm py-3 border-2 border-black hover:bg-gray-100 active:scale-95"
             >
               <div className="flex items-center justify-center gap-2.5 relative z-10">
                 <Info className="w-4.5 h-4.5 text-gray-400 group-hover/btn:text-gray-900 transition-colors" />
@@ -131,9 +142,8 @@ export default function CourseCard({ course, onEnroll, showActions = true }: Cou
             {course.isEnrolled ? (
               <button
                 onClick={() => router.push(`/courses/${course.id}/learn`)}
-                className="flex-1 group/btn relative overflow-hidden rounded-2xl bg-gradient-primary text-white font-bold text-sm py-3.5 shadow-lg hover:shadow-glow-secondary transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95"
+                className="flex-1 group/btn relative overflow-hidden rounded-xl bg-[#FFC52E] text-black font-bold text-sm py-3 border-2 border-black hover:bg-lab-dark active:scale-95"
               >
-                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></div>
                 <div className="flex items-center justify-center gap-2.5 relative z-10">
                   <Play className="w-4.5 h-4.5 fill-current" />
                   Lanjut
@@ -143,9 +153,8 @@ export default function CourseCard({ course, onEnroll, showActions = true }: Cou
               onEnroll && (
                 <button
                   onClick={() => onEnroll(course.id)}
-                  className="flex-1 group/btn relative overflow-hidden rounded-2xl bg-gray-900 text-white font-bold text-sm py-3.5 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95"
+                  className="flex-1 group/btn relative overflow-hidden rounded-xl bg-[#FFC52E] text-black font-bold text-sm py-3 border-2 border-black hover:bg-lab-dark active:scale-95"
                 >
-                  <div className="absolute inset-0 bg-gradient-primary translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></div>
                   <div className="flex items-center justify-center gap-2.5 relative z-10">
                     <UserPlus className="w-4.5 h-4.5" />
                     Gabung

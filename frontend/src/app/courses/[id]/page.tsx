@@ -25,7 +25,7 @@ import {
 
 export default function CourseDetailPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const { user } = useAuth();
   const courseId = parseInt(params.id as string);
 
@@ -83,7 +83,7 @@ export default function CourseDetailPage() {
   if (isLoading) {
     return (
       <ProtectedRoute>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center py-20">
             <div className="animate-spin text-primary mb-4">
@@ -125,7 +125,7 @@ export default function CourseDetailPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         {/* Hero Section */}
@@ -202,7 +202,7 @@ export default function CourseDetailPage() {
                 </div>
 
                 {/* Mentor Section - Horizontal */}
-                <div className="flex items-center p-4 bg-white rounded-2xl shadow-sm border border-gray-100 mb-8">
+                <div className="flex items-center p-4 bg-white rounded-2xl shadow-keras border-2 border-black mb-8">
                   <div className="w-16 h-16 rounded-full p-0.5 bg-gradient-primary shrink-0 mr-4">
                     <div className="w-full h-full rounded-full bg-white overflow-hidden p-0.5">
                       {course.mentor?.photo_url ? (
@@ -239,7 +239,7 @@ export default function CourseDetailPage() {
               {/* Right Content - Sticky Card */}
               <div className="lg:col-span-1">
                 <div className="sticky top-24">
-                  <div className="bg-white rounded-3xl shadow-card overflow-hidden border border-gray-100 relative">
+                  <div className="bg-white rounded-3xl shadow-keras overflow-hidden border-2 border-black relative">
                     {/* Thumbnail */}
                     <div className="aspect-video relative bg-gray-100 overflow-hidden group">
                       {course.thumbnail_url ? (

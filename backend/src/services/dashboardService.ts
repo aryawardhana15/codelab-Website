@@ -96,14 +96,14 @@ export const getMentorStudentChartData = async (userId: number) => {
 
   const [monthlyEnrollments] = await sequelize.query(
     `SELECT 
-      DATE_FORMAT(e.enrolled_at, '%Y-%m') as month,
+      TO_CHAR(e.enrolled_at, 'YYYY-MM') as month,
       COUNT(*) as count
     FROM enrollments e
     JOIN courses c ON e.course_id = c.id
     WHERE c.mentor_id = ? 
       AND c.is_deleted = FALSE
       AND e.enrolled_at >= ?
-    GROUP BY DATE_FORMAT(e.enrolled_at, '%Y-%m')
+    GROUP BY TO_CHAR(e.enrolled_at, 'YYYY-MM')
     ORDER BY month ASC`,
     { replacements: [userId, sixMonthsAgo] },
   );

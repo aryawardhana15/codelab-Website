@@ -27,7 +27,7 @@ import Link from 'next/link';
 
 export default function CourseAssignmentsPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const { user } = useAuth();
   const [course, setCourse] = useState<Course | null>(null);
@@ -104,7 +104,7 @@ export default function CourseAssignmentsPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['mentor']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center h-[calc(100vh-64px)]">
             <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
@@ -117,7 +117,7 @@ export default function CourseAssignmentsPage() {
 
   return (
     <ProtectedRoute allowedRoles={['mentor']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -194,7 +194,7 @@ export default function CourseAssignmentsPage() {
                 return (
                   <div
                     key={assignment.id}
-                    className="group bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md hover:border-primary/30 transition-all overflow-hidden flex flex-col"
+                    className="group bg-white rounded-2xl border-2 border-black shadow-keras hover:border-primary/30 transition-all overflow-hidden flex flex-col"
                   >
                     <div className="p-6 flex-1">
                       <div className="flex items-start justify-between mb-4">

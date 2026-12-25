@@ -85,7 +85,7 @@ export default function ReportsModerationPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['admin']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center py-12">
             <div className="relative">
@@ -103,7 +103,7 @@ export default function ReportsModerationPage() {
 
   return (
     <ProtectedRoute allowedRoles={['admin']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
@@ -118,7 +118,7 @@ export default function ReportsModerationPage() {
                   Content Moderation
                 </div>
                 <h1 className="text-4xl font-bold text-gradient">
-                  Moderasi Reports 🚨
+                  Moderasi Reports
                 </h1>
                 <p className="mt-2 text-gray-600 text-lg">
                   Review dan proses laporan konten
@@ -143,7 +143,7 @@ export default function ReportsModerationPage() {
                   <div className="inline-block p-6 bg-gradient-to-br from-success/10 to-success/20 rounded-full mb-6">
                     <CheckCircle className="h-20 w-20 text-success" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Tidak ada laporan pending ✅</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Tidak ada laporan pending</h3>
                   <p className="text-gray-600">Semua laporan sudah diproses</p>
                 </div>
               </div>
@@ -154,7 +154,7 @@ export default function ReportsModerationPage() {
           {reports.length > 0 && (
             <div className="px-4 sm:px-0 space-y-6">
               {reports.map((report) => (
-                <div key={report.id} className="group card card-hover overflow-hidden border-2 border-primary-100">
+                <div key={report.id} className="group card card-hover overflow-hidden">
                   <div className="p-8">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
@@ -162,7 +162,7 @@ export default function ReportsModerationPage() {
                         <div className="flex items-center justify-between mb-4">
                           <div className="flex items-center gap-3">
                             <span className={`badge ${report.forum_id ? 'badge-primary' : 'badge-info'}`}>
-                              {report.forum_id ? '📝 Forum Post' : '💬 Reply'}
+                              {report.forum_id ? 'Forum Post' : 'Reply'}
                             </span>
                             <span className="text-sm text-gray-500 flex items-center">
                               <Clock className="h-4 w-4 mr-1" />
@@ -335,7 +335,7 @@ export default function ReportsModerationPage() {
                     </div>
                     <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left flex-1">
                       <h3 className="text-xl font-bold leading-6 text-gray-900 mb-2">
-                        {resolveAction === 'delete_content' ? '🗑️ Hapus Konten' : '❌ Dismiss Laporan'}
+                        {resolveAction === 'delete_content' ? 'Hapus Konten' : '❌ Dismiss Laporan'}
                       </h3>
                       <div className="mt-2">
                         <p className="text-sm text-gray-600 mb-4">

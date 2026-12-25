@@ -1,34 +1,22 @@
 // Login Feature Data
 
 export const loginBranding = {
-  title: 'Lanjutkan Petualanganmu!',
-  subtitle: 'Login untuk melanjutkan progress belajar & gamifikasi coding-mu.',
-  features: [
-    'Lanjutkan misi dan raih XP',
-    'Akses materi & interaksi mentor',
-    'Pantau leaderboard & achievement',
-  ],
+  title: 'Lanjut dari',
+  titleHighlight: 'materi terakhirmu',
+  subtitle: 'Progres, XP, dan obrolan dengan mentor masih tersimpan.',
 };
 
 export const loginFormConfig = {
-  title: 'Login ke Akun Kamu',
+  title: 'Masuk ke akunmu',
   registerLink: {
     text: 'Belum punya akun?',
-    linkText: 'Daftar di sini',
+    linkText: 'Daftar gratis',
     href: '/register',
   },
   forgotPasswordText: 'Lupa password?',
   rememberMeText: 'Ingat saya',
-  submitButtonText: 'Login',
-  loadingText: 'Memproses...',
-  socialLoginText: 'atau',
-  googleButtonText: 'Login dengan Google',
-  termsText: {
-    prefix: 'Dengan login, Anda menyetujui',
-    terms: 'Syarat & Ketentuan',
-    and: 'dan',
-    privacy: 'Kebijakan Privasi',
-  },
+  submitButtonText: 'Masuk',
+  loadingText: 'Sedang masuk',
 };
 
 export const loginValidation = {

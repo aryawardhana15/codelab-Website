@@ -12,7 +12,7 @@ import EventForm, { EventFormValues } from '../../EventForm';
 
 export default function EditEventPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const eventId = params?.id as string | undefined;
 
   const [isLoading, setIsLoading] = useState(false);
@@ -78,7 +78,7 @@ export default function EditEventPage() {
 
   return (
     <ProtectedRoute allowedRoles={['admin']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">

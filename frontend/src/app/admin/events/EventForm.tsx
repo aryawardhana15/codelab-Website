@@ -102,7 +102,7 @@ export default function EventForm({
   return (
     <form onSubmit={submit} className="space-y-6">
       {/* Basic Info */}
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+      <div className="bg-white rounded-2xl shadow-keras border-2 border-black p-6 md:p-8">
         <div className="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
           <CalendarDays className="w-5 h-5 text-primary" />
           <h2 className="text-lg font-bold text-gray-900">Informasi Event</h2>
@@ -160,7 +160,7 @@ export default function EventForm({
       </div>
 
       {/* Media & Links */}
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+      <div className="bg-white rounded-2xl shadow-keras border-2 border-black p-6 md:p-8">
         <div className="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
           <ImageIcon className="w-5 h-5 text-primary" />
           <h2 className="text-lg font-bold text-gray-900">Media & Tautan</h2>
@@ -251,7 +251,7 @@ export default function EventForm({
       </div>
 
       {/* Publish */}
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+      <div className="bg-white rounded-2xl shadow-keras border-2 border-black p-6 md:p-8">
         <div className="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
           <Eye className="w-5 h-5 text-primary" />
           <h2 className="text-lg font-bold text-gray-900">Status Publish</h2>

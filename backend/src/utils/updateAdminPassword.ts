@@ -15,7 +15,8 @@ async function updateAdminPassword() {
     console.log('Database connected');
 
     const email = process.argv[2] || 'admin@codelab.com';
-    const password = process.argv[3] || 'admin123';
+    const password = process.argv[3];
+    if (!password) throw new Error('Password wajib diisi sebagai argumen kedua.');
 
     // Find admin user
     const admin = await User.findOne({ where: { email, role: 'admin' } });

@@ -7,7 +7,7 @@ import { ArrowLeft, Clock, Sparkles } from 'lucide-react';
 
 export default function ComingSoonPage() {
     return (
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
             <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#FDF8F3] via-[#FFF8E7] to-[#FDF8F3]">
                 {/* Background decorations */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">

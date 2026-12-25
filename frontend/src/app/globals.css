@@ -9,26 +9,31 @@
 @layer base {
   /* Root Variables */
   :root {
-    --color-primary: #FF9933;
-    --color-secondary: #FFD700;
+    --color-primary: #000000;
+    --color-secondary: #FBBA45;
     --color-light: #FFFFFF;
     --color-light-gray: #F9FAFB;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   body {
-    font-family: var(--font-poppins), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-poppins), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     font-weight: 600;
     letter-spacing: -0.02em;
   }
   
   button {
-    font-family: var(--font-poppins), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     font-weight: 500;
   }
 
@@ -45,15 +50,16 @@
 @layer components {
   /* ---- BUTTONS ---- */
   .btn {
-    @apply inline-flex items-center justify-center px-6 py-3 font-medium rounded-xl transition-all duration-300;
+    @apply inline-flex items-center justify-center px-6 py-3 font-medium rounded-lg transition-colors duration-150;
   }
 
   .btn-primary {
-    @apply bg-gradient-primary text-white hover:bg-gradient-primary-hover hover:shadow-glow-primary hover:scale-[1.02] active:scale-[0.98];
+    @apply border-2 border-black bg-[#FFC52E] font-bold text-black hover:bg-lab-dark;
+    box-shadow: 3px 3px 0 #000;
   }
 
   .btn-secondary {
-    @apply bg-secondary text-gray-900 hover:bg-secondary-600 hover:shadow-glow-secondary;
+    @apply bg-lab text-black hover:bg-lab-dark;
   }
 
   .btn-success {
@@ -90,7 +96,8 @@
 
   /* ---- CARDS ---- */
   .card {
-    @apply bg-white rounded-2xl p-6 shadow-card transition-all duration-300 border border-light-200;
+    @apply bg-white rounded-2xl p-6 border-2 border-black;
+    box-shadow: 4px 4px 0 #000;
   }
 
   .card-hover {
@@ -313,4 +320,119 @@
   .glow-secondary {
     box-shadow: 0 0 20px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.1);
   }
+}
+
+/* ========================================
+   GAYA CODELAB: outline tebal, bayangan keras, stiker, aset 3D
+   ======================================== */
+@layer components {
+  .judul {
+    font-family: var(--font-display), Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.012em;
+    line-height: 1.16;
+    color: #fff;
+    -webkit-text-stroke: 0.13em #000;
+    paint-order: stroke fill;
+    text-shadow: 0.05em 0.075em 0 #000;
+  }
+  .judul-kuning { color: #FFC52E; }
+
+  .kotak {
+    @apply rounded-2xl border-[3px] border-black bg-krem;
+    box-shadow: 6px 6px 0 #000;
+  }
+
+  .stiker {
+    @apply inline-block rounded-xl border-[3px] border-black px-4 py-1 font-display text-2xl uppercase leading-snug tracking-wide;
+    box-shadow: 4px 4px 0 #000;
+  }
+
+  .tombol {
+    @apply inline-flex items-center justify-center rounded-xl border-[3px] border-black px-6 py-3 text-base font-bold text-black transition-[transform,box-shadow] duration-100;
+    box-shadow: 4px 4px 0 #000;
+  }
+  .tombol:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+  .tombol:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #000; }
+
+  .latar-kuning {
+    background-color: #FFC52E;
+    background-image: url(/aset/halftone.webp), url(/aset/kontur.webp), linear-gradient(135deg, #FFE27A 0%, #FFC52E 42%, #F9A21B 100%);
+    background-repeat: no-repeat;
+    background-size: 46rem auto, 58rem auto, cover;
+    background-position: -6rem 105%, 108% -4rem, center;
+  }
+
+  /* Kepala halaman dalam: panel kuning dengan robot di kanan (--robot) */
+  .kepala {
+    @apply relative overflow-hidden rounded-2xl border-[3px] border-black bg-[#FFC52E] p-6 text-black md:p-8;
+    box-shadow: 6px 6px 0 #000;
+    background-image: var(--robot), url(/aset/sirkuit.webp), linear-gradient(120deg, #FFE27A 0%, #FFC52E 45%, #F9A21B 100%);
+    background-repeat: no-repeat;
+    background-size: auto min(88%, 11.5rem), 44rem auto, cover;
+    background-position: right 1.5rem bottom, 60% -0.5rem, center;
+  }
+  .kepala h1 {
+    font-family: var(--font-display), Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.012em;
+    line-height: 1.2;
+    color: #fff;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    -webkit-text-stroke: 0.13em #000;
+    paint-order: stroke fill;
+    text-shadow: 0.05em 0.075em 0 #000;
+  }
+  .kepala p { @apply max-w-lg font-medium text-black; }
+  .kepala :not(h1)[class*='text-white'], .kepala svg { color: #000; }
+  .kepala [class*='bg-white/'] { background: #fff; border: 2px solid #000; box-shadow: none; }
+  .kepala .btn { @apply border-2 border-black bg-white text-black; }
+  .kepala .btn:hover { @apply bg-krem; }
+  @media (min-width: 768px) { .kepala { padding-right: 17rem; } }
+  @media (max-width: 767px) { .kepala { background-size: auto 6.5rem, 30rem auto, cover; padding-bottom: 7.5rem; } }
+
+  .latar-kotak {
+    background-color: #FFF6DC;
+    background-image: linear-gradient(#F6D98A66 1.5px, transparent 1.5px), linear-gradient(90deg, #F6D98A66 1.5px, transparent 1.5px);
+    background-size: 44px 44px;
+  }
+}
+
+.apung { animation: apung 4.5s ease-in-out infinite; }
+.apung-lambat { animation: apung 6.5s ease-in-out -2s infinite; }
+.muncul { animation: muncul 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+@keyframes apung {
+  0%, 100% { transform: translateY(0) rotate(var(--miring, 0deg)); }
+  50% { transform: translateY(-14px) rotate(calc(var(--miring, 0deg) + 3deg)); }
+}
+@keyframes muncul {
+  from { transform: scale(0.4) rotate(-12deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* ========================================
+   LABU CODELAB (dipakai di halaman depan dan halaman masuk)
+   ======================================== */
+.labu-gelembung {
+  animation: naik 2.6s ease-in infinite;
+}
+
+@keyframes naik {
+  from { transform: translateY(0); opacity: 0.9; }
+  to { transform: translateY(var(--naik, -120px)); opacity: 0; }
+}
+
+.labu-cairan {
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), fill 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labu-gelembung, .apung, .apung-lambat, .muncul { animation: none; }
+  .apung, .apung-lambat { transform: rotate(var(--miring, 0deg)); }
+  .tombol { transition: none; }
+  .labu-cairan { transition: none; }
+  html { scroll-behavior: auto !important; }
 }

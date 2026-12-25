@@ -11,7 +11,7 @@ import { Assignment, SubmitAssignmentInput } from '@/types/assignment';
 
 export default function SubmitAssignmentPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const assignmentId = params?.assignmentId;
   const { register, handleSubmit, formState: { errors } } = useForm<SubmitAssignmentInput>();

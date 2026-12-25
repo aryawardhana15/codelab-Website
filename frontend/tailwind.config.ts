@@ -13,33 +13,36 @@ const config: Config = {
       // CODELAB DESIGN SYSTEM - COLOR PALETTE
       // ========================================
       colors: {
-        // Primary Colors - Orange
+        // Kuning dari titik di logo Codelab
+        lab: { DEFAULT: '#FBBA45', dark: '#F2A71D', pale: '#FFF1D2' },
+        krem: '#FFFBEF',
+        // Biru dinding kelas Codelab
+        kelas: { DEFAULT: '#1556A6', dark: '#0E3F7C' },
         primary: {
-          DEFAULT: '#FF9933',
-          50: '#FFF5EB',
-          100: '#FFE5CC',
-          200: '#FFCC99',
-          300: '#FFB366',
-          400: '#FF9933',  // Main
-          500: '#FFA500',
-          600: '#FF8C00',
-          700: '#E67E22',
-          800: '#CC6600',
-          900: '#994D00',
+          DEFAULT: '#A35F00',
+          50: '#FFF9EC',
+          100: '#FFF1D2',
+          200: '#FFE3A8',
+          300: '#FDD077',
+          400: '#FBBA45',
+          500: '#F2A71D',
+          600: '#8A5000',
+          700: '#734300',
+          800: '#5A3400',
+          900: '#3D2400',
         },
-        // Secondary Colors - Yellow
         secondary: {
-          DEFAULT: '#FFD700',
-          50: '#FFFDE7',
-          100: '#FFF9C4',
-          200: '#FFF176',
-          300: '#FFEB3B',
-          400: '#FFE082',
-          500: '#FFD700',  // Main
-          600: '#FFC107',
-          700: '#F4B400',
-          800: '#E6A800',
-          900: '#CC9500',
+          DEFAULT: '#FBBA45',
+          50: '#FFF9EC',
+          100: '#FFF1D2',
+          200: '#FFE3A8',
+          300: '#FDD077',
+          400: '#FBBA45',
+          500: '#FBBA45',
+          600: '#F2A71D',
+          700: '#A35F00',
+          800: '#734300',
+          900: '#3D2400',
         },
         // Neutral Colors - Light Theme
         light: {
@@ -96,36 +99,37 @@ const config: Config = {
       // ========================================
       backgroundImage: {
         // Primary Gradients
-        'gradient-primary': 'linear-gradient(180deg, #FF9933 0%, #FFD700 100%)',
-        'gradient-primary-hover': 'linear-gradient(180deg, #FF8C00 0%, #FFC107 100%)',
-        'gradient-primary-horizontal': 'linear-gradient(90deg, #FF9933 0%, #FFD700 100%)',
+        'gradient-primary': 'linear-gradient(0deg, #000000, #000000)',
+        'gradient-primary-hover': 'linear-gradient(0deg, #1F2937, #1F2937)',
+        'gradient-primary-horizontal': 'linear-gradient(0deg, #000000, #000000)',
 
         // Orange Gradients
-        'gradient-orange': 'linear-gradient(180deg, #E67E22 0%, #FFB84D 100%)',
-        'gradient-orange-reverse': 'linear-gradient(180deg, #FFB84D 0%, #E67E22 100%)',
+        'gradient-orange': 'linear-gradient(0deg, #A35F00, #A35F00)',
+        'gradient-orange-reverse': 'linear-gradient(0deg, #A35F00, #A35F00)',
 
         // Yellow/Gold Gradients
-        'gradient-gold': 'linear-gradient(180deg, #F4B400 0%, #FFE082 100%)',
-        'gradient-gold-reverse': 'linear-gradient(180deg, #FFE082 0%, #F4B400 100%)',
+        'gradient-gold': 'linear-gradient(0deg, #FBBA45, #FBBA45)',
+        'gradient-gold-reverse': 'linear-gradient(0deg, #FBBA45, #FBBA45)',
 
         // Light Gradients
         'gradient-light': 'linear-gradient(180deg, #F9FAFB 0%, #FFFFFF 100%)',
         'gradient-light-gray': 'linear-gradient(180deg, #E5E7EB 0%, #F9FAFB 100%)',
 
         // Radial Gradients
-        'gradient-radial-primary': 'radial-gradient(circle, #FF9933 0%, #FFD700 100%)',
+        'gradient-radial-primary': 'linear-gradient(0deg, #000000, #000000)',
         'gradient-radial-light': 'radial-gradient(circle, #F9FAFB 0%, #FFFFFF 100%)',
 
         // Diagonal Gradients
-        'gradient-diagonal': 'linear-gradient(135deg, #FF9933 0%, #FFD700 100%)',
+        'gradient-diagonal': 'linear-gradient(0deg, #000000, #000000)',
         'gradient-diagonal-light': 'linear-gradient(135deg, #F9FAFB 0%, #E5E7EB 100%)',
       },
       // ========================================
       // TYPOGRAPHY
       // ========================================
       fontFamily: {
-        sans: ['var(--font-poppins)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-poppins)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Impact', 'sans-serif'],
+        code: ['var(--font-code)', 'monospace'],
       },
       fontSize: {
         'display-xl': ['4.5rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
@@ -156,11 +160,12 @@ const config: Config = {
       // SHADOWS
       // ========================================
       boxShadow: {
-        'glow-primary': '0 0 20px rgba(255, 153, 51, 0.3)',
-        'glow-secondary': '0 0 20px rgba(255, 215, 0, 0.3)',
-        'glow-primary-lg': '0 0 40px rgba(255, 153, 51, 0.4)',
-        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
-        'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
+        keras: '4px 4px 0 #000',
+        'glow-primary': 'none',
+        'glow-secondary': 'none',
+        'glow-primary-lg': 'none',
+        'card': 'none',
+        'card-hover': 'none',
         'inner-glow': 'inset 0 2px 4px 0 rgba(255, 153, 51, 0.1)',
       },
       // ========================================

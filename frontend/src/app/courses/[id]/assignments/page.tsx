@@ -25,7 +25,7 @@ import Link from 'next/link';
 
 export default function CourseAssignmentsPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const { user } = useAuth();
   const [course, setCourse] = useState<Course | null>(null);
@@ -86,7 +86,7 @@ export default function CourseAssignmentsPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['pelajar']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center h-[calc(100vh-64px)]">
             <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
@@ -99,7 +99,7 @@ export default function CourseAssignmentsPage() {
 
   return (
     <ProtectedRoute allowedRoles={['pelajar']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -113,7 +113,7 @@ export default function CourseAssignmentsPage() {
               Kembali ke Learning Page
             </Link>
 
-            <div className="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+            <div className="bg-white rounded-2xl shadow-keras p-6 border-2 border-black">
               <div className="flex items-center gap-4">
                 <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center">
                   <Target className="w-8 h-8 text-primary" />
@@ -129,7 +129,7 @@ export default function CourseAssignmentsPage() {
           </div>
 
           {assignments.length === 0 ? (
-            <div className="text-center py-16 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <div className="text-center py-16 bg-white rounded-2xl shadow-keras border-2 border-black">
               <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-gray-100">
                 <FileText className="w-10 h-10 text-gray-300" />
               </div>
@@ -150,7 +150,7 @@ export default function CourseAssignmentsPage() {
                 return (
                   <div
                     key={assignment.id}
-                    className="group bg-white rounded-2xl shadow-sm hover:shadow-md border border-gray-200 transition-all duration-300 flex flex-col overflow-hidden"
+                    className="group bg-white rounded-2xl shadow-keras border-2 border-black transition-all duration-300 flex flex-col overflow-hidden"
                   >
                     <div className="p-6 flex-1">
                       <div className="flex items-center justify-between mb-4">

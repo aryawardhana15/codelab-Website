@@ -36,7 +36,7 @@ export const generateQuestion = async (context: string) => {
                     content: `Materi:\n${context}\n\nBuatkan satu pertanyaan latihan untuk materi ini. (Variasi acak id: ${Math.random()})`
                 }
             ],
-            model: 'llama-3.3-70b-versatile',
+            model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
             temperature: 0.9,
         });
 
@@ -69,7 +69,7 @@ export const evaluateAnswer = async (question: string, answer: string, context: 
                     content: `Materi Reference:\n${context}\n\nPertanyaan:\n${question}\n\nJawaban Siswa:\n${answer}\n\nNilai jawaban tersebut.`
                 }
             ],
-            model: 'llama-3.3-70b-versatile',
+            model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
             temperature: 0.3,
         });
 
@@ -124,7 +124,7 @@ export const chatWithAI = async (message: string, context: string, history: { ro
 
         const completion = await groq.chat.completions.create({
             messages: messages,
-            model: 'llama-3.3-70b-versatile',
+            model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
             temperature: 0.7,
         });
 

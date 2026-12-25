@@ -94,7 +94,7 @@ export default function VerifyMentorsPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['admin']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center py-12">
             <div className="relative">
@@ -112,7 +112,7 @@ export default function VerifyMentorsPage() {
 
   return (
     <ProtectedRoute allowedRoles={['admin']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
@@ -127,7 +127,7 @@ export default function VerifyMentorsPage() {
                   Verification Required
                 </div>
                 <h1 className="text-4xl font-bold text-gradient">
-                  Verifikasi Mentor 👨‍🏫
+                  Verifikasi Mentor‍
                 </h1>
                 <p className="mt-2 text-gray-600 text-lg">
                   Review dan verifikasi pendaftaran mentor baru
@@ -152,7 +152,7 @@ export default function VerifyMentorsPage() {
                   <div className="inline-block p-6 bg-gradient-to-br from-primary-50 to-secondary-50 rounded-full mb-6">
                     <CheckCircle className="h-20 w-20 text-primary" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Tidak ada mentor pending ✅</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Tidak ada mentor pending</h3>
                   <p className="text-gray-600">Semua mentor sudah diverifikasi</p>
                 </div>
               </div>
@@ -163,7 +163,7 @@ export default function VerifyMentorsPage() {
           {mentors.length > 0 && (
             <div className="px-4 sm:px-0 space-y-6">
               {mentors.map((mentor) => (
-                <div key={mentor.id} className="group card card-hover overflow-hidden border-2 border-primary-100">
+                <div key={mentor.id} className="group card card-hover overflow-hidden">
                   <div className="p-8">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">

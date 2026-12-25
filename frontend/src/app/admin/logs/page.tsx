@@ -83,7 +83,7 @@ export default function AdminLogsPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['admin']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center py-12">
             <div className="relative">
@@ -101,7 +101,7 @@ export default function AdminLogsPage() {
 
   return (
     <ProtectedRoute allowedRoles={['admin']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
@@ -116,7 +116,7 @@ export default function AdminLogsPage() {
                   Admin Activity
                 </div>
                 <h1 className="text-4xl font-bold text-gradient">
-                  Admin Logs 📋
+                  Admin Logs
                 </h1>
                 <p className="mt-2 text-gray-600 text-lg">
                   Riwayat aktivitas admin
@@ -139,19 +139,19 @@ export default function AdminLogsPage() {
                   <thead className="bg-gradient-to-r from-primary-50 to-secondary-50">
                     <tr>
                       <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                        ⏰ Waktu
+                        Waktu
                       </th>
                       <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                        👤 Admin
+                        Admin
                       </th>
                       <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                        🎯 Action
+                        Action
                       </th>
                       <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                        📌 Target
+                        Target
                       </th>
                       <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                        📝 Description
+                        Description
                       </th>
                     </tr>
                   </thead>

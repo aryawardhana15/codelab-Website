@@ -18,7 +18,7 @@ import {
 
 export default function LearnCoursePage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const { user } = useAuth();
   const [course, setCourse] = useState<Course | null>(null);
@@ -225,7 +225,7 @@ export default function LearnCoursePage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['pelajar']}>
-        <div className="min-h-screen bg-light-50 flex justify-center items-center">
+        <div className="min-h-screen latar-kotak flex justify-center items-center">
           <div className="animate-spin text-primary">
             <Sparkles className="w-12 h-12" />
           </div>
@@ -237,7 +237,7 @@ export default function LearnCoursePage() {
   if (materials.length === 0) {
     return (
       <ProtectedRoute allowedRoles={['pelajar']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="max-w-4xl mx-auto py-20 px-4 text-center">
             <div className="inline-flex p-6 bg-gray-100 rounded-full mb-6">
@@ -265,7 +265,7 @@ export default function LearnCoursePage() {
 
   return (
     <ProtectedRoute allowedRoles={['pelajar']}>
-      <div className="min-h-screen bg-light-50 flex flex-col">
+      <div className="min-h-screen latar-kotak flex flex-col">
         <Navbar />
 
         {/* Top Bar - Progress & Title */}
@@ -316,7 +316,7 @@ export default function LearnCoursePage() {
 
             {/* Sidebar - Material List */}
             <div className="w-full lg:w-80 flex-shrink-0 order-2 lg:order-1">
-              <div className="bg-white rounded-2xl shadow-card border border-gray-100 overflow-hidden sticky top-24">
+              <div className="bg-white rounded-2xl shadow-keras border-2 border-black overflow-hidden sticky top-24">
                 <div className="p-4 border-b border-gray-100 bg-gray-50/50">
                   <h2 className="font-bold text-gray-900 flex items-center gap-2">
                     <Layout className="w-4 h-4 text-primary" />
@@ -370,7 +370,7 @@ export default function LearnCoursePage() {
 
             {/* Main Content Area */}
             <div className="flex-1 w-full order-1 lg:order-2 min-w-0">
-              <div className="bg-white rounded-3xl shadow-card border border-gray-100 overflow-hidden">
+              <div className="bg-white rounded-3xl shadow-keras border-2 border-black overflow-hidden">
                 {/* Content Header */}
                 <div className="p-6 md:p-8 border-b border-gray-100">
                   <div className="flex items-start justify-between gap-4">

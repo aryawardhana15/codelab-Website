@@ -7,6 +7,12 @@ const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
+const SEED_PASSWORD = process.env.SEED_PASSWORD;
+if (!SEED_PASSWORD) {
+  console.error('Isi SEED_PASSWORD dulu sebelum menjalankan skrip ini.');
+  process.exit(1);
+}
+
 async function unseedDatabase() {
   const connection = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
@@ -54,7 +60,7 @@ async function unseedDatabase() {
     console.log('  ✓ Cleared: users (except admin)');
 
     // Reset admin password
-    const adminPasswordHash = await bcrypt.hash('admin123', 10);
+    const adminPasswordHash = await bcrypt.hash(SEED_PASSWORD, 10);
     await connection.execute(
       `UPDATE users SET password = ? WHERE email = 'admin@codelab.com'`,
       [adminPasswordHash]
@@ -71,7 +77,7 @@ async function unseedDatabase() {
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     console.log('| Role    | Email               | Password    |');
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    console.log('| Admin   | admin@codelab.com   | admin123    |');
+    console.log('| Admin   | admin@codelab.com   | SEED_PASSWORD');
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     console.log('');
     console.log('Untuk seed lagi: node seed-data.js');

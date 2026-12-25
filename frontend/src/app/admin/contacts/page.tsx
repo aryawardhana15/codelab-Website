@@ -79,7 +79,7 @@ export default function ContactsManagementPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['admin']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center py-12">
             <div className="relative">
@@ -97,7 +97,7 @@ export default function ContactsManagementPage() {
 
   return (
     <ProtectedRoute allowedRoles={['admin']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
@@ -112,7 +112,7 @@ export default function ContactsManagementPage() {
                   Contact Messages
                 </div>
                 <h1 className="text-4xl font-bold text-gradient">
-                  Pesan Kontak 📬
+                  Pesan Kontak
                 </h1>
                 <p className="mt-2 text-gray-600 text-lg">
                   Lihat semua pesan masuk dari form kontak
@@ -161,7 +161,7 @@ export default function ContactsManagementPage() {
                 {contacts.map((contact) => (
                   <div
                     key={contact.id}
-                    className="group card card-hover overflow-hidden border-2 border-primary-100"
+                    className="group card card-hover overflow-hidden"
                   >
                     <div className="p-6">
                       {/* Header: Sender + Date */}

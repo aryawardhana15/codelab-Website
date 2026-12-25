@@ -34,8 +34,7 @@ sleep 10
 echo "🔧 Running database setup..."
 docker exec codelab-backend node setup-tables-pg.js || true
 
-echo "🌱 Running database seeding..."
-docker exec codelab-backend node seed-data-pg.js || true
+# Seeding sengaja tidak dijalankan di sini: skrip itu mengatur ulang password admin.
 
 echo ""
 echo "✅ Deployment complete!"

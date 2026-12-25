@@ -39,7 +39,7 @@ export default function StudentCharts({ monthlyEnrollments, studentsPerCourse, a
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
       {/* Line Chart - Enrollment Trend */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 border-2 border-purple-100">
+      <div className="bg-white rounded-2xl shadow-keras p-6 border-2 border-purple-100">
         <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
           <svg className="w-5 h-5 mr-2 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -81,7 +81,7 @@ export default function StudentCharts({ monthlyEnrollments, studentsPerCourse, a
       </div>
 
       {/* Pie Chart - Active vs Inactive Students */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 border-2 border-green-100">
+      <div className="bg-white rounded-2xl shadow-keras p-6 border-2 border-green-100">
         <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
           <svg className="w-5 h-5 mr-2 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
@@ -132,7 +132,7 @@ export default function StudentCharts({ monthlyEnrollments, studentsPerCourse, a
 
       {/* Bar Chart - Students Per Course */}
       {barChartData.length > 0 && (
-        <div className="bg-white rounded-2xl shadow-lg p-6 border-2 border-blue-100 lg:col-span-2">
+        <div className="bg-white rounded-2xl shadow-keras p-6 border-2 border-blue-100 lg:col-span-2">
           <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
             <svg className="w-5 h-5 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />

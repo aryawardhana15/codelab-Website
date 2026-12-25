@@ -28,7 +28,7 @@ import Link from 'next/link';
 
 export default function MentorCourseDashboard() {
     const router = useRouter();
-    const params = useParams();
+    const params = useParams()!;
     const courseId = params?.id;
     const [course, setCourse] = useState<Course | null>(null);
     const [stats, setStats] = useState({
@@ -112,7 +112,7 @@ export default function MentorCourseDashboard() {
     if (isLoading) {
         return (
             <ProtectedRoute allowedRoles={['mentor']}>
-                <div className="min-h-screen bg-light-50">
+                <div className="min-h-screen latar-kotak">
                     <Navbar />
                     <div className="flex flex-col justify-center items-center h-[calc(100vh-64px)]">
                         <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
@@ -127,7 +127,7 @@ export default function MentorCourseDashboard() {
 
     return (
         <ProtectedRoute allowedRoles={['mentor']}>
-            <div className="min-h-screen bg-light-50">
+            <div className="min-h-screen latar-kotak">
                 <Navbar />
 
                 <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">

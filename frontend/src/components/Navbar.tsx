@@ -23,7 +23,7 @@ import {
 
 export default function Navbar() {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname()!;
   const { user, logout } = useAuth();
   const [unreadCount, setUnreadCount] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -79,7 +79,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="bg-white/80 backdrop-blur-lg shadow-sm border-b border-primary-100/50 sticky top-0 z-50">
+    <nav className="bg-krem border-b-[3px] border-black sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Left Section - Logo & Navigation */}
@@ -91,13 +91,13 @@ export default function Navbar() {
             >
               <div className="relative w-10 h-10">
                 <Image
-                  src="/codelab-icon-transparent.png"
+                  src="/aset/logo-teks.webp"
                   alt="Codelab Logo"
                   fill
                   className="object-contain"
                 />
               </div>
-              <span className="text-xl font-bold text-gradient">Codelab</span>
+              
             </button>
 
             {/* Navigation Links */}

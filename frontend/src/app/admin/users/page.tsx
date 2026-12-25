@@ -108,7 +108,7 @@ export default function UsersManagementPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['admin']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center py-12">
             <div className="relative">
@@ -126,7 +126,7 @@ export default function UsersManagementPage() {
 
   return (
     <ProtectedRoute allowedRoles={['admin']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
@@ -141,7 +141,7 @@ export default function UsersManagementPage() {
                   User Management
                 </div>
                 <h1 className="text-4xl font-bold text-gradient">
-                  Kelola Users 👥
+                  Kelola Users
                 </h1>
                 <p className="mt-2 text-gray-600 text-lg">
                   Kelola semua pengguna platform
@@ -183,9 +183,9 @@ export default function UsersManagementPage() {
                   }}
                   className="select w-full sm:w-48"
                 >
-                  <option value="">👥 Semua Role</option>
-                  <option value="pelajar">🎓 Pelajar</option>
-                  <option value="mentor">👨‍🏫 Mentor</option>
+                  <option value="">Semua Role</option>
+                  <option value="pelajar">Pelajar</option>
+                  <option value="mentor">‍Mentor</option>
                 </select>
               </div>
             </div>
@@ -204,7 +204,7 @@ export default function UsersManagementPage() {
             ) : (
               <div className="space-y-4">
                 {users.map((userItem) => (
-                  <div key={userItem.id} className="group card card-hover overflow-hidden border-2 border-primary-100">
+                  <div key={userItem.id} className="group card card-hover overflow-hidden">
                     <div className="p-6">
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
@@ -229,15 +229,15 @@ export default function UsersManagementPage() {
                                     ? 'badge-primary'
                                     : 'badge-info'
                                   }`}>
-                                  {userItem.role === 'mentor' ? '👨‍🏫 Mentor' : '🎓 Pelajar'}
+                                  {userItem.role === 'mentor' ? '‍Mentor' : 'Pelajar'}
                                 </span>
                                 {!!userItem.is_verified ? (
-                                  <span className="badge badge-success">✅ Verified</span>
+                                  <span className="badge badge-success">Verified</span>
                                 ) : (
                                   <span className="badge badge-warning">⏳ Pending</span>
                                 )}
                                 {!!userItem.is_suspended && (
-                                  <span className="badge badge-error">🚫 Suspended</span>
+                                  <span className="badge badge-error">Suspended</span>
                                 )}
                               </div>
                             </div>
@@ -386,7 +386,7 @@ export default function UsersManagementPage() {
                     </div>
                     <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left flex-1">
                       <h3 className="text-xl font-bold leading-6 text-gray-900 mb-2">
-                        {selectedUser.is_suspended ? '✅ Unsuspend User' : '🚫 Suspend User'}
+                        {selectedUser.is_suspended ? 'Unsuspend User' : 'Suspend User'}
                       </h3>
                       <div className="mt-2">
                         <p className="text-sm text-gray-600 mb-4">

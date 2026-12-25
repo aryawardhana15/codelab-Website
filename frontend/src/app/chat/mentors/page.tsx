@@ -69,7 +69,7 @@ export default function MentorsPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['pelajar']}>
-        <div className="min-h-screen bg-light-50 flex justify-center items-center">
+        <div className="min-h-screen latar-kotak flex justify-center items-center">
           <div className="animate-spin text-primary">
             <Sparkles className="w-12 h-12" />
           </div>
@@ -80,7 +80,7 @@ export default function MentorsPage() {
 
   return (
     <ProtectedRoute allowedRoles={['pelajar']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         {/* Header */}
@@ -122,7 +122,7 @@ export default function MentorsPage() {
               {mentors.map((mentor) => (
                 <div
                   key={mentor.id}
-                  className="bg-white rounded-3xl p-8 shadow-card hover:shadow-glow-primary border border-gray-100 transition-all duration-300 group flex flex-col items-center text-center relative overflow-hidden"
+                  className="bg-white rounded-3xl p-8 shadow-keras border-2 border-black transition-all duration-300 group flex flex-col items-center text-center relative overflow-hidden"
                 >
                   {/* Background decoration */}
                   <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-gray-50 to-transparent -z-0"></div>

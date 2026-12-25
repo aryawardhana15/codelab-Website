@@ -20,7 +20,7 @@ import {
 
 export default function CreateForumPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const { register, handleSubmit, formState: { errors } } = useForm<CreateForumInput>();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -44,7 +44,7 @@ export default function CreateForumPage() {
 
   return (
     <ProtectedRoute allowedRoles={['pelajar', 'mentor']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -58,7 +58,7 @@ export default function CreateForumPage() {
               Kembali ke Forum
             </button>
 
-            <div className="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+            <div className="bg-white rounded-2xl shadow-keras p-6 border-2 border-black">
               <div className="flex items-center gap-4">
                 <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center">
                   <MessageSquare className="w-8 h-8 text-primary" />

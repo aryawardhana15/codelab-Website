@@ -1,5 +1,6 @@
 'use client';
 
+import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '@/lib/api';
@@ -73,7 +74,7 @@ export default function DashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-light-50">
+      <div className="min-h-screen flex items-center justify-center latar-kotak">
         <div className="text-center">
           <div className="relative">
             <div className="animate-spin rounded-full h-16 w-16 border-4 border-light-200 border-t-primary mx-auto"></div>
@@ -89,7 +90,7 @@ export default function DashboardPage() {
 
   return (
     <ProtectedRoute allowedRoles={['pelajar']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-6xl mx-auto py-8 px-8 sm:px-6 lg:px-8">
@@ -99,16 +100,13 @@ export default function DashboardPage() {
             <div className="lg:col-span-8 space-y-6">
               {/* Welcome Header */}
               <div className="mb-8">
-                <div className="relative bg-gradient-primary rounded-3xl p-12 shadow-glow-primary overflow-hidden">
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
-                  <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/20 rounded-full -ml-24 -mb-24"></div>
-                  <div className="absolute top-4 right-4 text-6xl opacity-20">✨</div>
+                <div className="kepala" style={{ '--robot': "url(/aset/robot-lambai.webp)" } as React.CSSProperties}>
 
                   <div className="relative z-10 flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <div>
                         <h1 className="text-3xl font-bold text-white mb-1">
-                          Halo, {user?.name}! 👋
+                          Halo, {user?.name}!
                         </h1>
                         <p className="text-white/90">
                           Siap belajar hari ini? Mari tingkatkan skill kamu!
@@ -137,7 +135,7 @@ export default function DashboardPage() {
                       return (
                         <div
                           key={course.id}
-                          className="group relative bg-white rounded-2xl border-2 border-primary-100 hover:shadow-xl overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
+                          className="group relative bg-white rounded-2xl border-2 border-black overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
                         >
                           {/* Decorative Background */}
                           <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary-100 to-secondary-100 opacity-30 rounded-full -mr-32 -mt-32"></div>
@@ -170,7 +168,7 @@ export default function DashboardPage() {
                                 </div>
                               </div>
                               <p className="text-xs text-gray-600 font-medium">
-                                {course.completed_materials || 0} / {course.materials_count || 0} materi selesai ✨
+                                {course.completed_materials || 0} / {course.materials_count || 0} materi selesai
                               </p>
                             </div>
                             {/* Action Buttons */}

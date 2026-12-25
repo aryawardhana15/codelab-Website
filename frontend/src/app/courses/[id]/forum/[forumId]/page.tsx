@@ -12,7 +12,7 @@ import { Forum, ForumReply, CreateReplyInput } from '@/types/forum';
 
 export default function ForumDetailPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const forumId = params?.forumId;
   const { user } = useAuth();

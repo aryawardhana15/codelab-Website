@@ -23,7 +23,7 @@ import {
 
 export default function TakeQuizPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const assignmentId = params?.assignmentId;
   const [assignment, setAssignment] = useState<Assignment | null>(null);
@@ -120,7 +120,7 @@ export default function TakeQuizPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['pelajar']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center h-[calc(100vh-64px)]">
             <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
@@ -134,7 +134,7 @@ export default function TakeQuizPage() {
   if (showResult && result) {
     return (
       <ProtectedRoute allowedRoles={['pelajar']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
 
           <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -183,7 +183,7 @@ export default function TakeQuizPage() {
 
   return (
     <ProtectedRoute allowedRoles={['pelajar']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-3xl mx-auto py-8 px-4 sm:px-6 lg:px-8">

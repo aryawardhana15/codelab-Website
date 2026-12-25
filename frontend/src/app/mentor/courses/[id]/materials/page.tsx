@@ -28,7 +28,7 @@ import Link from 'next/link';
 
 export default function CourseMaterialsPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const { user } = useAuth();
   const [course, setCourse] = useState<Course | null>(null);
@@ -37,11 +37,11 @@ export default function CourseMaterialsPage() {
   const [isReordering, setIsReordering] = useState(false);
 
   useEffect(() => {
-    if (courseId) {
+    if (courseId && user) {
       fetchCourse();
       fetchMaterials();
     }
-  }, [courseId]);
+  }, [courseId, user]);
 
   const fetchCourse = async () => {
     try {
@@ -129,7 +129,7 @@ export default function CourseMaterialsPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['mentor']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center h-[calc(100vh-64px)]">
             <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
@@ -142,7 +142,7 @@ export default function CourseMaterialsPage() {
 
   return (
     <ProtectedRoute allowedRoles={['mentor']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -220,7 +220,7 @@ export default function CourseMaterialsPage() {
 
           {/* Materials List */}
           {materials.length > 0 && (
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-2xl border-2 border-black shadow-keras overflow-hidden">
               <div className="divide-y divide-gray-100">
                 {materials.map((material, index) => (
                   <div

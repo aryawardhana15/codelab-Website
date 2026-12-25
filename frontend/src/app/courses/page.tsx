@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+
+import type React from 'react';import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
@@ -90,14 +91,16 @@ export default function CoursesPage() {
 
   return (
     <ProtectedRoute allowedRoles={['pelajar']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
           {/* Header */}
-          <div className="px-4 sm:px-0 mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Jelajahi Kursus</h1>
-            <p className="text-gray-600">Temukan kursus terbaik untuk meningkatkan skill kamu.</p>
+          <div className="mx-4 sm:mx-0">
+            <div className="kepala mb-8" style={{ '--robot': 'url(/aset/folder.webp)' } as React.CSSProperties}>
+              <h1>Jelajahi kursus</h1>
+              <p>Pilih kursus, gabung, lalu mulai dari materi pertama.</p>
+            </div>
           </div>
 
           {/* Filters */}

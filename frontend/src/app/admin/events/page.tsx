@@ -95,7 +95,7 @@ export default function AdminEventsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-light-50">
+      <div className="min-h-screen flex items-center justify-center latar-kotak">
         <div className="text-center">
           <div className="relative">
             <div className="animate-spin rounded-full h-16 w-16 border-4 border-light-200 border-t-primary mx-auto"></div>
@@ -111,7 +111,7 @@ export default function AdminEventsPage() {
 
   return (
     <ProtectedRoute allowedRoles={['admin']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -156,7 +156,7 @@ export default function AdminEventsPage() {
               {events.map((event) => (
                 <div
                   key={event.id}
-                  className="group bg-white rounded-2xl border border-gray-100 shadow-card hover:shadow-glow-primary transition-all duration-300 overflow-hidden flex flex-col"
+                  className="group bg-white rounded-2xl border-2 border-black shadow-keras transition-all duration-300 overflow-hidden flex flex-col"
                 >
                   {/* Banner */}
                   <div className="h-32 bg-gray-100 relative overflow-hidden group-hover:opacity-90 transition-opacity">

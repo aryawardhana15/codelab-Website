@@ -1,37 +1,25 @@
 // Register Feature Data
 
 export const registerBranding = {
-  title: 'Start Your Game!',
-  subtitle: 'Bergabung di Platform Edukasi IT Berbasis Gamifikasi #1 di Indonesia.',
-  features: [
-    'Belajar coding berasa main game',
-    'Selesaikan quest & raih rewards',
-    'Mentor expert siap membantumu',
-  ],
+  title: 'Kode pertamamu',
+  titleHighlight: 'mulai di sini',
+  subtitle: 'Akun pelajar gratis dan langsung aktif setelah kamu mendaftar.',
 };
 
 export const registerFormConfig = {
-  title: 'Buat Akun Baru',
+  title: 'Buat akun',
   loginLink: {
     text: 'Sudah punya akun?',
-    linkText: 'Login di sini',
+    linkText: 'Masuk',
     href: '/login',
   },
-  submitButtonText: 'Daftar Sekarang',
-  loadingText: 'Memproses...',
-  socialLoginText: 'atau',
-  googleButtonText: 'Daftar dengan Google',
-  termsText: {
-    prefix: 'Dengan mendaftar, Anda menyetujui',
-    terms: 'Syarat & Ketentuan',
-    and: 'dan',
-    privacy: 'Kebijakan Privasi',
-  },
+  submitButtonText: 'Daftar gratis',
+  loadingText: 'Membuat akun',
 };
 
 export const roleOptions = [
-  { value: 'pelajar', label: '🎓 Pelajar - Ingin belajar coding' },
-  { value: 'mentor', label: '🏆 Mentor - Ingin mengajar' },
+  { value: 'pelajar', label: 'Pelajar, ingin belajar coding' },
+  { value: 'mentor', label: 'Mentor, ingin mengajar' },
 ];
 
 export const mentorFieldsConfig = {

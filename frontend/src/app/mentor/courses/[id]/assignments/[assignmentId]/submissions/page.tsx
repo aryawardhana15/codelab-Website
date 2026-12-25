@@ -30,7 +30,7 @@ interface GradeForm {
 
 export default function AssignmentSubmissionsPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const assignmentId = params?.assignmentId;
   const [assignment, setAssignment] = useState<Assignment | null>(null);
@@ -112,7 +112,7 @@ export default function AssignmentSubmissionsPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['mentor']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center h-[calc(100vh-64px)]">
             <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
@@ -125,7 +125,7 @@ export default function AssignmentSubmissionsPage() {
 
   return (
     <ProtectedRoute allowedRoles={['mentor']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -180,7 +180,7 @@ export default function AssignmentSubmissionsPage() {
               {submissions.map((submission) => (
                 <div
                   key={submission.id}
-                  className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+                  className="bg-white rounded-2xl border-2 border-black shadow-keras overflow-hidden"
                 >
                   {/* Student Info Header */}
                   <div className="p-6 border-b border-gray-100 bg-gray-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

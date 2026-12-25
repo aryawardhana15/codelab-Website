@@ -27,7 +27,7 @@ import Link from 'next/link';
 
 export default function EditCoursePage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const { user } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
@@ -85,7 +85,7 @@ export default function EditCoursePage() {
   if (isFetching) {
     return (
       <ProtectedRoute allowedRoles={['mentor']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center h-[calc(100vh-64px)]">
             <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
@@ -98,7 +98,7 @@ export default function EditCoursePage() {
 
   return (
     <ProtectedRoute allowedRoles={['mentor']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -127,7 +127,7 @@ export default function EditCoursePage() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
 
             {/* Basic Info Card */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+            <div className="bg-white rounded-2xl shadow-keras border-2 border-black p-6 md:p-8">
               <div className="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
                 <FileText className="w-5 h-5 text-primary" />
                 <h2 className="text-lg font-bold text-gray-900">Informasi Dasar</h2>
@@ -197,7 +197,7 @@ export default function EditCoursePage() {
             </div>
 
             {/* Level & Price Card */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+            <div className="bg-white rounded-2xl shadow-keras border-2 border-black p-6 md:p-8">
               <div className="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
                 <Layers className="w-5 h-5 text-primary" />
                 <h2 className="text-lg font-bold text-gray-900">Detail & Harga</h2>
@@ -282,7 +282,7 @@ export default function EditCoursePage() {
             </div>
 
             {/* Thumbnail Card */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+            <div className="bg-white rounded-2xl shadow-keras border-2 border-black p-6 md:p-8">
               <div className="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
                 <ImageIcon className="w-5 h-5 text-primary" />
                 <h2 className="text-lg font-bold text-gray-900">Thumbnail Kursus</h2>
@@ -320,7 +320,7 @@ export default function EditCoursePage() {
             </div>
 
             {/* Publish Toggle */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl shadow-keras border-2 border-black p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
                 <div className="p-2 bg-green-50 rounded-lg shrink-0">
                   <CheckCircle className="w-6 h-6 text-green-600" />

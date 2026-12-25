@@ -4,7 +4,8 @@
  */
 import bcrypt from 'bcryptjs';
 
-const password = process.argv[2] || 'admin123';
+const password = process.argv[2];
+if (!password) throw new Error('Password wajib diisi.');
 
 bcrypt.hash(password, 10, (err, hash) => {
   if (err) {

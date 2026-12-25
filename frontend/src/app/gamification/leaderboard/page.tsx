@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+
+import type React from 'react';import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
@@ -42,7 +43,7 @@ export default function LeaderboardPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-light-50">
+      <div className="min-h-screen flex items-center justify-center latar-kotak">
         <div className="text-center">
           <div className="relative">
             <div className="animate-spin rounded-full h-16 w-16 border-4 border-light-200 border-t-primary mx-auto"></div>
@@ -58,17 +59,14 @@ export default function LeaderboardPage() {
 
   return (
     <ProtectedRoute allowedRoles={['pelajar', 'mentor', 'admin']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-primary rounded-full mb-4 shadow-glow-primary">
-              <Trophy className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">🏆 Leaderboard</h1>
-            <p className="text-gray-600">Kompetisi pelajar terbaik berdasarkan total XP</p>
+          <div className="kepala mb-8" style={{ '--robot': 'url(/aset/robot-piala.webp)' } as React.CSSProperties}>
+            <h1>Leaderboard</h1>
+            <p>Peringkat pelajar berdasarkan total XP.</p>
           </div>
 
           {/* Navigation Buttons */}

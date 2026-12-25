@@ -7,6 +7,12 @@ const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
+const SEED_PASSWORD = process.env.SEED_PASSWORD;
+if (!SEED_PASSWORD) {
+  console.error('Isi SEED_PASSWORD dulu sebelum menjalankan skrip ini.');
+  process.exit(1);
+}
+
 async function seedDatabase() {
   const connection = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
@@ -19,8 +25,8 @@ async function seedDatabase() {
 
   try {
     // Generate bcrypt password hash
-    const passwordHash = await bcrypt.hash('password123', 10);
-    const adminPasswordHash = await bcrypt.hash('admin123', 10);
+    const passwordHash = await bcrypt.hash(SEED_PASSWORD, 10);
+    const adminPasswordHash = await bcrypt.hash(SEED_PASSWORD, 10);
 
     // =====================
     // USERS
@@ -260,14 +266,14 @@ async function seedDatabase() {
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     console.log('| Role    | Email               | Password    |');
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    console.log('| Admin   | admin@codelab.com   | admin123    |');
-    console.log('| Mentor  | budi@mentor.com     | password123 |');
-    console.log('| Mentor  | siti@mentor.com     | password123 |');
-    console.log('| Mentor  | ahmad@mentor.com    | password123 |');
-    console.log('| Pelajar | andi@pelajar.com    | password123 |');
-    console.log('| Pelajar | dewi@pelajar.com    | password123 |');
-    console.log('| Pelajar | fajar@pelajar.com   | password123 |');
-    console.log('| Pelajar | syauqi@pelajar.com  | password123 |');
+    console.log('| Admin   | admin@codelab.com   | SEED_PASSWORD');
+    console.log('| Mentor  | budi@mentor.com     | SEED_PASSWORD');
+    console.log('| Mentor  | siti@mentor.com     | SEED_PASSWORD');
+    console.log('| Mentor  | ahmad@mentor.com    | SEED_PASSWORD');
+    console.log('| Pelajar | andi@pelajar.com    | SEED_PASSWORD');
+    console.log('| Pelajar | dewi@pelajar.com    | SEED_PASSWORD');
+    console.log('| Pelajar | fajar@pelajar.com   | SEED_PASSWORD');
+    console.log('| Pelajar | syauqi@pelajar.com  | SEED_PASSWORD');
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
   } catch (error) {

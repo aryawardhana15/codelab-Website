@@ -558,8 +558,8 @@ INSERT INTO missions (title, description, type, requirement_type, requirement_co
 ('Discussion Master', 'Buat 50 post di forum', 'achievement', 'forum_post', 50, 200, 3),
 ('Perfect Score', 'Raih nilai 100 pada kuis', 'achievement', 'perfect_quiz', 1, 50, 2);
 
--- Insert default admin user (password: admin123)
--- Note: You need to generate bcrypt hash for 'admin123' password
+-- Insert default admin user
+-- Note: You need to generate bcrypt hash
 -- You can use: https://bcrypt-generator.com/ or generate it programmatically
 -- Example hash: $2b$10$rOzJqZqZqZqZqZqZqZqZqOqZqZqZqZqZqZqZqZqZqZqZqZqZqZqZq
 -- We use a dummy hash here as placeholder, seed script will fix it or use the one below

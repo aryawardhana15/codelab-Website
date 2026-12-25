@@ -21,8 +21,8 @@ interface ChatInfo {
 
 export default function ChatRoomPage() {
   const router = useRouter();
-  const params = useParams();
-  const searchParams = useSearchParams();
+  const params = useParams()!;
+  const searchParams = useSearchParams()!;
   const chatId = params?.id;
   const courseName = searchParams?.get('course');
   const { user } = useAuth();
@@ -158,7 +158,7 @@ export default function ChatRoomPage() {
   if (isLoading) {
     return (
       <ProtectedRoute>
-        <div className="min-h-screen bg-light-50 flex justify-center items-center">
+        <div className="min-h-screen latar-kotak flex justify-center items-center">
           <div className="animate-spin text-primary">
             <Sparkles className="w-12 h-12" />
           </div>
@@ -169,7 +169,7 @@ export default function ChatRoomPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-light-50 flex flex-col">
+      <div className="min-h-screen latar-kotak flex flex-col">
         <Navbar />
 
         {/* Chat Header */}

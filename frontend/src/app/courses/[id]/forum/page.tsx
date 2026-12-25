@@ -29,7 +29,7 @@ import Link from 'next/link';
 
 export default function CourseForumPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const { user } = useAuth();
   const [course, setCourse] = useState<Course | null>(null);
@@ -130,7 +130,7 @@ export default function CourseForumPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['pelajar', 'mentor']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center h-[calc(100vh-64px)]">
             <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
@@ -143,7 +143,7 @@ export default function CourseForumPage() {
 
   return (
     <ProtectedRoute allowedRoles={['pelajar', 'mentor']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -157,7 +157,7 @@ export default function CourseForumPage() {
               Kembali ke Learning Page
             </button>
 
-            <div className="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+            <div className="bg-white rounded-2xl shadow-keras p-6 border-2 border-black">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center">
@@ -185,7 +185,7 @@ export default function CourseForumPage() {
           </div>
 
           {/* Filters */}
-          <div className="mb-6 bg-white rounded-2xl shadow-sm p-5 border border-gray-100">
+          <div className="mb-6 bg-white rounded-2xl shadow-keras p-5 border-2 border-black">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1">
                 <div className="relative">
@@ -223,7 +223,7 @@ export default function CourseForumPage() {
 
           {/* Empty State */}
           {forums.length === 0 && !isLoading && (
-            <div className="text-center py-16 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <div className="text-center py-16 bg-white rounded-2xl shadow-keras border-2 border-black">
               <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-gray-100">
                 <MessageSquare className="w-10 h-10 text-gray-300" />
               </div>
@@ -247,7 +247,7 @@ export default function CourseForumPage() {
               {forums.map((forum) => (
                 <div
                   key={forum.id}
-                  className="group bg-white rounded-2xl shadow-sm hover:shadow-md border border-gray-200 hover:border-primary/30 p-6 transition-all duration-300 cursor-pointer"
+                  className="group bg-white rounded-2xl shadow-keras border-2 border-black hover:border-primary/30 p-6 transition-all duration-300 cursor-pointer"
                   onClick={() => router.push(`/courses/${courseId}/forum/${forum.id}`)}
                 >
                   <div className="flex items-start justify-between gap-4">

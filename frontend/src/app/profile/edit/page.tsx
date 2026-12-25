@@ -1,5 +1,6 @@
 'use client';
 
+import type React from 'react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -105,7 +106,7 @@ export default function EditProfilePage() {
       const response = await api.put('/auth/profile', formData);
 
       if (response.data.success) {
-        setSuccess('Profile berhasil diperbarui! 🎉');
+        setSuccess('Profile berhasil diperbarui!');
         updateUser(response.data.data);
         setTimeout(() => {
           setShowEditForm(false);
@@ -125,23 +126,20 @@ export default function EditProfilePage() {
 
   const earnedBadges = badges.filter((b) => b.earned);
   const getRankEmoji = (rank: number) => {
-    if (rank === 1) return '🥇';
-    if (rank === 2) return '🥈';
-    if (rank === 3) return '🥉';
+    if (rank === 1) return '';
+    if (rank === 2) return '';
+    if (rank === 3) return '';
     return '⭐';
   };
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
           {/* Profile Header */}
-          <div className="relative mb-8 overflow-hidden bg-gradient-primary rounded-3xl p-8 shadow-glow-primary">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/20 rounded-full -ml-24 -mb-24"></div>
-            <div className="absolute top-4 right-4 text-6xl opacity-20">✨</div>
+          <div className="kepala mb-8" style={{ '--robot': "url(/aset/robot-senang.webp)" } as React.CSSProperties}>
 
             <div className="relative z-10">
               <div className="flex flex-col md:flex-row items-center gap-6">
@@ -172,10 +170,10 @@ export default function EditProfilePage() {
                   </h1>
                   <p className="text-xl text-white/90 mb-4 capitalize">
                     {user?.role === 'pelajar'
-                      ? '🎓 Pelajar'
+                      ? 'Pelajar'
                       : user?.role === 'mentor'
-                        ? '👨‍🏫 Mentor'
-                        : '👑 Admin'}
+                        ? '‍Mentor'
+                        : 'Admin'}
                   </p>
 
                   {/* Level & Rank for Pelajar */}
@@ -319,7 +317,7 @@ export default function EditProfilePage() {
               {earnedBadges.length > 12 && (
                 <div className="mt-6 text-center">
                   <p className="text-sm text-gray-600 font-medium mb-3">
-                    +{earnedBadges.length - 12} badges lainnya! 🎉
+                    +{earnedBadges.length - 12} badges lainnya!
                   </p>
                   <button
                     onClick={() => router.push('/gamification/badges')}

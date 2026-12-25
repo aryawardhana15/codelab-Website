@@ -7,18 +7,16 @@ export const siteConfig = {
   shortName: 'Codelab',
   // Production domain — keep in sync with the deployed host.
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://codelabstudio.cloud',
-  title: 'Codelab — Belajar IT, Bangun Solusi, Wujudkan Mimpi',
+  title: 'Codelab: belajar coding sambil bikin sesuatu',
   description:
-    'Platform ekosistem IT terlengkap di Indonesia. Belajar coding dengan gamifikasi, jasa pembuatan sistem profesional, hingga event & komunitas teknologi yang aktif berbagi ilmu.',
+    'Belajar coding lewat latihan dengan tutor AI, kelas, dan mentor yang siap membantu. Untuk pelajar, mahasiswa, sekolah, dan kampus di Indonesia.',
   // Brand orange — used for the browser theme color and PWA manifest.
-  themeColor: '#F97316',
+  themeColor: '#FBBA45',
   locale: 'id_ID',
   keywords: [
     'belajar coding',
     'kursus IT online',
     'belajar programming',
-    'jasa pembuatan website',
-    'jasa coding',
     'bootcamp IT Indonesia',
     'kursus pemrograman',
     'komunitas IT',

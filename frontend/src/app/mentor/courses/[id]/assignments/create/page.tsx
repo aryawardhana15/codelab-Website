@@ -35,7 +35,7 @@ interface QuestionForm {
 
 export default function CreateAssignmentPage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams()!;
   const courseId = params?.id;
   const { register, handleSubmit, watch, formState: { errors } } = useForm<CreateAssignmentInput & { questions: QuestionForm[] }>();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -107,7 +107,7 @@ export default function CreateAssignmentPage() {
 
   return (
     <ProtectedRoute allowedRoles={['mentor']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -136,7 +136,7 @@ export default function CreateAssignmentPage() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
 
             {/* Basic Info Card */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+            <div className="bg-white rounded-2xl shadow-keras border-2 border-black p-6 md:p-8">
               <div className="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
                 <FileText className="w-5 h-5 text-primary" />
                 <h2 className="text-lg font-bold text-gray-900">Informasi Dasar</h2>
@@ -267,7 +267,7 @@ export default function CreateAssignmentPage() {
 
             {/* Quiz Questions Section */}
             {assignmentType === 'kuis' && (
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+              <div className="bg-white rounded-2xl shadow-keras border-2 border-black p-6 md:p-8">
                 <div className="flex items-center justify-between mb-6 border-b border-gray-100 pb-4">
                   <div className="flex items-center gap-2">
                     <HelpCircle className="w-5 h-5 text-primary" />

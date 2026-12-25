@@ -1,5 +1,7 @@
 'use client';
 
+import type React from 'react';
+import Aset from '@/components/aset/Aset';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -44,7 +46,7 @@ export default function MyCoursesPage() {
   if (isLoading) {
     return (
       <ProtectedRoute allowedRoles={['pelajar']}>
-        <div className="min-h-screen bg-light-50">
+        <div className="min-h-screen latar-kotak">
           <Navbar />
           <div className="flex flex-col justify-center items-center py-12">
             <div className="relative">
@@ -62,15 +64,13 @@ export default function MyCoursesPage() {
 
   return (
     <ProtectedRoute allowedRoles={['pelajar']}>
-      <div className="min-h-screen bg-light-50">
+      <div className="min-h-screen latar-kotak">
         <Navbar />
 
         <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="px-4 py-6 sm:px-0 mb-6">
-            <div className="relative overflow-hidden bg-gradient-primary rounded-3xl p-8 shadow-glow-primary">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/20 rounded-full -ml-24 -mb-24"></div>
+            <div className="kepala" style={{ '--robot': "url(/aset/robot-baca.webp)" } as React.CSSProperties}>
 
               <div className="relative z-10">
                 <div className="flex items-center gap-3">
@@ -93,9 +93,7 @@ export default function MyCoursesPage() {
           {/* Empty State */}
           {courses.length === 0 && (
             <div className="text-center py-16">
-              <div className="inline-block p-6 bg-light-100 rounded-full mb-6">
-                <BookOpen className="w-12 h-12 text-gray-400" />
-              </div>
+              <Aset nama="robot-baca" className="mx-auto mb-6 w-48" />
               <h3 className="text-2xl font-bold text-gray-900 mb-2">Belum ada kursus</h3>
               <p className="text-lg text-gray-600 mb-8">Yuk, mulai petualangan belajarmu dengan bergabung kursus baru!</p>
               <button
@@ -120,7 +118,7 @@ export default function MyCoursesPage() {
                   return (
                     <div
                       key={course.id}
-                      className="group card card-hover overflow-hidden border-2 border-primary-100"
+                      className="group card card-hover overflow-hidden"
                     >
                       {/* Decorative Background */}
                       <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary-100 to-secondary-100 opacity-30 rounded-full -mr-32 -mt-32"></div>
@@ -163,7 +161,7 @@ export default function MyCoursesPage() {
                                 </div>
                               </div>
                               <p className="text-xs text-gray-600 font-medium">
-                                {course.completed_materials || 0} / {course.materials_count || 0} materi selesai ✨
+                                {course.completed_materials || 0} / {course.materials_count || 0} materi selesai
                               </p>
                             </div>
                           </div>
