@@ -10,7 +10,7 @@ SIMPAN=/root/.netlify-codelab; mkdir -p "$SIMPAN"; chmod 700 "$SIMPAN"
 ambil() { grep -E "^$1=" "$ENV_LAMA" | tail -1 | cut -d= -f2- | sed -E "s/^[\"'](.*)[\"']$/\1/"; }
 netlify() {
   docker run --rm -i -e NETLIFY_USE_LEGACY_AUTH_STORAGE=1 -e NODE_OPTIONS=--max-old-space-size=2048 \
-    -v "$PWD":/kode -v "$SIMPAN":/root/.config/netlify -w /kode node:22 \
+    -v "$PWD":/kode -v "$SIMPAN":/root/.config/netlify -v codelab-npm:/root/.npm -w /kode node:22 \
     npx -y netlify-cli@latest "$@"
 }
 
