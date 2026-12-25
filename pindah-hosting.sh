@@ -1,6 +1,8 @@
 #!/bin/bash
 # Memindahkan website ke Neon (database) dan Netlify (website). Dijalankan dari VPS lama.
 # Website lama tetap jalan. Domain tidak disentuh.
+# Dua tahap: bash pindah-hosting.sh situs   (Netlify, tanpa database)
+#            bash pindah-hosting.sh data    (Neon, lalu pasang ulang)
 set -euo pipefail
 cd "$(dirname "$0")"
 ENV_LAMA="${ENV_LAMA:-/root/codelab/.env}"
@@ -14,31 +16,49 @@ netlify() {
     npx -y netlify-cli@latest "$@"
 }
 
+simpan_rahasia() { # menerima baris NAMA=nilai dari stdin
+  local F=.env.pindah
+  trap 'rm -f .env.pindah' EXIT
+  (umask 077; cat > "$F")
+  netlify env:import "$F" > /dev/null
+  rm -f "$F"; echo "Rahasia tersimpan di Netlify."
+}
+masuk_netlify() {
+  if ! grep -qs '"token": *"' "$SIMPAN/config.json"; then
+    echo "Buka alamat yang muncul di bawah, lalu klik Authorize."
+    netlify login
+  fi
+}
+
 JWT=$(ambil JWT_SECRET); GROQ=$(ambil GROQ_API_KEY)
 [ -n "$JWT" ] && [ -n "$GROQ" ] || { echo "JWT_SECRET atau GROQ_API_KEY tidak ada di $ENV_LAMA"; exit 1; }
 
-echo "=== DATABASE ==="
-read -rsp "Tempel connection string Neon di sini (tidak akan terlihat), lalu Enter: " TUJUAN; echo
-export TUJUAN
-if [ "${LEWATI_DATA:-}" != "ya" ]; then bash database/pindah-ke-neon.sh; fi
+case "${1:-}" in
+situs)
+  echo "=== NETLIFY ==="
+  masuk_netlify
+  [ -f .netlify/state.json ] || netlify sites:create --name "$NAMA_SITUS" --account-slug codelab-indonesia
+  printf 'JWT_SECRET=%s\nGROQ_API_KEY=%s\n' "$JWT" "$GROQ" | simpan_rahasia
+  netlify deploy --prod
+  echo "=== SITUS TERPASANG, DATABASE BELUM ==="
+  ;;
+data)
+  echo "=== DATABASE ==="
+  read -rsp "Tempel connection string Neon di sini (tidak akan terlihat), lalu Enter: " TUJUAN; echo
+  export TUJUAN
+  if [ "${LEWATI_DATA:-}" != "ya" ]; then bash database/pindah-ke-neon.sh; fi
 
-echo "=== MATERI ==="
-docker run --rm -v "$PWD/frontend":/kode -v codelab-npm:/root/.npm -w /kode node:22 npm ci --no-audit --no-fund --silent
-docker run --rm -e DATABASE_URL="$TUJUAN" -v "$PWD/frontend":/kode -w /kode node:22 node scripts/isi-materi.mjs
+  echo "=== MATERI ==="
+  docker run --rm -v "$PWD/frontend":/kode -v codelab-npm:/root/.npm -w /kode node:22 npm ci --no-audit --no-fund --silent
+  docker run --rm -e DATABASE_URL="$TUJUAN" -v "$PWD/frontend":/kode -w /kode node:22 node scripts/isi-materi.mjs
 
-echo "=== NETLIFY ==="
-if ! grep -qs '"token": *"' "$SIMPAN/config.json"; then
-  echo "Buka alamat yang muncul di bawah, lalu klik Authorize."
-  netlify login
-fi
-[ -f .netlify/state.json ] || netlify sites:create --name "$NAMA_SITUS" --account-slug codelab-indonesia
-
-RAHASIA=.env.pindah; trap 'rm -f "$RAHASIA"' EXIT; (umask 077; printf 'DATABASE_URL=%s\nJWT_SECRET=%s\nGROQ_API_KEY=%s\n' "$TUJUAN" "$JWT" "$GROQ" > "$RAHASIA")
-netlify env:import "$RAHASIA" > /dev/null
-rm -f "$RAHASIA"
-echo "Rahasia sudah tersimpan di Netlify."
-
-netlify deploy --prod
-# Izin masuk Netlify tidak ditinggal di VPS.
-rm -rf "$SIMPAN"
-echo "=== SELESAI ==="
+  echo "=== PASANG ==="
+  masuk_netlify
+  printf 'DATABASE_URL=%s\n' "$TUJUAN" | simpan_rahasia
+  netlify deploy --prod
+  # Izin masuk Netlify tidak ditinggal di VPS.
+  rm -rf "$SIMPAN"
+  echo "=== SELESAI ==="
+  ;;
+*) echo "Pakai: bash pindah-hosting.sh situs | data"; exit 1;;
+esac
