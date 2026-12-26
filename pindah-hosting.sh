@@ -12,15 +12,15 @@ SIMPAN=/root/.netlify-codelab; mkdir -p "$SIMPAN"; chmod 700 "$SIMPAN"
 ambil() { grep -E "^$1=" "$ENV_LAMA" | tail -1 | cut -d= -f2- | sed -E "s/^[\"'](.*)[\"']$/\1/"; }
 netlify() {
   docker run --rm -i -e NETLIFY_USE_LEGACY_AUTH_STORAGE=1 -e NODE_OPTIONS=--max-old-space-size=2048 \
-    -v "$PWD":/kode -v "$SIMPAN":/root/.config/netlify -v codelab-npm:/root/.npm -w /kode node:22 \
+    -v "$PWD/frontend":/kode -v "$SIMPAN":/root/.config/netlify -v codelab-npm:/root/.npm -w /kode node:22 \
     npx -y netlify-cli@latest "$@"
 }
 
 simpan_rahasia() { # menerima baris NAMA=nilai dari stdin
-  local F=.env.pindah
-  trap 'rm -f .env.pindah' EXIT
+  local F=frontend/.env.pindah
+  trap 'rm -f frontend/.env.pindah' EXIT
   (umask 077; cat > "$F")
-  netlify env:import "$F" > /dev/null
+  netlify env:import .env.pindah > /dev/null
   rm -f "$F"; echo "Rahasia tersimpan di Netlify."
 }
 pasang_paket() {
@@ -40,7 +40,8 @@ case "${1:-}" in
 situs)
   echo "=== NETLIFY ==="
   masuk_netlify
-  [ -f .netlify/state.json ] || netlify sites:create --name "$NAMA_SITUS" --account-slug codelab-indonesia
+  if [ -f .netlify/state.json ]; then mkdir -p frontend/.netlify; mv .netlify/state.json frontend/.netlify/; fi
+  [ -f frontend/.netlify/state.json ] || netlify sites:create --name "$NAMA_SITUS" --account-slug codelab-indonesia
   printf 'JWT_SECRET=%s\nGROQ_API_KEY=%s\n' "$JWT" "$GROQ" | simpan_rahasia
   pasang_paket
   netlify deploy --prod
