@@ -32,6 +32,14 @@ masuk_netlify() {
     netlify login
   fi
 }
+ambil_database() {
+  # Diisi pemilik di Netlify (Environment variables > DATABASE_URL). Boleh hasil salin "psql 'postgresql://...'".
+  TUJUAN=$(netlify env:get DATABASE_URL --context production 2>/dev/null | grep -oE "postgres(ql)?://[^'\" ]+" | head -1 || true)
+  if [ -z "$TUJUAN" ] && [ -t 0 ]; then
+    read -rsp "Tempel connection string Neon di sini (tidak akan terlihat), lalu Enter: " TUJUAN; echo
+  fi
+  [ -n "$TUJUAN" ] || { echo "DATABASE_URL belum ada di Netlify."; exit 1; }
+}
 
 JWT=$(ambil JWT_SECRET); GROQ=$(ambil GROQ_API_KEY)
 [ -n "$JWT" ] && [ -n "$GROQ" ] || { echo "JWT_SECRET atau GROQ_API_KEY tidak ada di $ENV_LAMA"; exit 1; }
@@ -50,12 +58,7 @@ situs)
 data)
   echo "=== DATABASE ==="
   masuk_netlify
-  # Diisi pemilik di Netlify (Environment variables > DATABASE_URL). Boleh hasil salin "psql 'postgresql://...'".
-  TUJUAN=$(netlify env:get DATABASE_URL --context production 2>/dev/null | grep -oE "postgres(ql)?://[^'\" ]+" | head -1 || true)
-  if [ -z "$TUJUAN" ] && [ -t 0 ]; then
-    read -rsp "Tempel connection string Neon di sini (tidak akan terlihat), lalu Enter: " TUJUAN; echo
-  fi
-  [ -n "$TUJUAN" ] || { echo "DATABASE_URL belum ada di Netlify."; exit 1; }
+  ambil_database
   export TUJUAN
   if [ "${LEWATI_DATA:-}" != "ya" ]; then bash database/pindah-ke-neon.sh; fi
 
@@ -66,9 +69,21 @@ data)
   echo "=== PASANG ==="
   printf 'DATABASE_URL=%s\n' "$TUJUAN" | simpan_rahasia
   netlify deploy --prod
-  # Izin masuk Netlify tidak ditinggal di VPS.
-  rm -rf "$SIMPAN"
   echo "=== SELESAI ==="
   ;;
-*) echo "Pakai: bash pindah-hosting.sh situs | data"; exit 1;;
+tes)
+  echo "=== TES ==="
+  masuk_netlify
+  ambil_database
+  docker run --rm -e DATABASE_URL="$TUJUAN" -e JWT_SECRET="$JWT" -e GROQ_API_KEY="$GROQ" \
+    -v "$PWD/frontend":/kode -w /kode node:22 node scripts/tes-asap.mjs
+  ;;
+pasang)
+  masuk_netlify; pasang_paket
+  netlify deploy --prod
+  ;;
+bersih) # Izin masuk Netlify tidak ditinggal di VPS.
+  rm -rf "$SIMPAN"; echo "Izin Netlify di VPS sudah dihapus."
+  ;;
+*) echo "Pakai: bash pindah-hosting.sh situs | data | tes | pasang | bersih"; exit 1;;
 esac
