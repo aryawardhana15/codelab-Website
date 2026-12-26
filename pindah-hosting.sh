@@ -75,7 +75,11 @@ tes)
   echo "=== TES ==="
   masuk_netlify
   ambil_database
-  docker run --rm -e DATABASE_URL="$TUJUAN" -e JWT_SECRET="$JWT" -e GROQ_API_KEY="$GROQ" \
+  if [ "${BANGUN:-}" = "ya" ]; then
+    pasang_paket
+    docker run --rm -v "$PWD/frontend":/kode -w /kode -e NEXT_TELEMETRY_DISABLED=1 node:22 npm run build > /dev/null
+  fi
+  docker run --rm -e TES_TUTOR -e DATABASE_URL="$TUJUAN" -e JWT_SECRET="$JWT" -e GROQ_API_KEY="$GROQ" \
     -v "$PWD/frontend":/kode -w /kode node:22 node scripts/tes-asap.mjs
   ;;
 pasang)

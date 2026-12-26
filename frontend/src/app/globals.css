@@ -447,3 +447,6 @@
 
 .font-code { font-variant-ligatures: none; }
 .prose li::marker { color: #000; }
+
+/* Tanda seperti == dan => tampil apa adanya, tidak digabung oleh font. */
+code, pre, textarea, .font-code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

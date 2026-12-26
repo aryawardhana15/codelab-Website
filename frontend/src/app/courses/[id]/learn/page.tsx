@@ -9,7 +9,7 @@ import Navbar from '@/components/Navbar';
 import IsiMateri, { ambilDaftarIsi, menitBaca } from '@/components/materi/IsiMateri';
 import Aset from '@/components/aset/Aset';
 import ProtectedRoute from '@/components/ProtectedRoute';
-import AIPracticeModal from '@/components/AIPracticeModal';
+import TutorAI, { ID_ISI_MATERI } from '@/components/tutor/TutorAI';
 import { Material } from '@/types/material';
 import { Course } from '@/types/course';
 import {
@@ -27,7 +27,7 @@ export default function LearnCoursePage() {
   const [currentMaterialIndex, setCurrentMaterialIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [isMarkingComplete, setIsMarkingComplete] = useState(false);
-  const [isAIModalOpen, setIsAIModalOpen] = useState(false);
+  const [tutorTerbuka, setTutorTerbuka] = useState(false);
   const [passwordInput, setPasswordInput] = useState('');
   const [isUnlocking, setIsUnlocking] = useState(false);
 
@@ -326,11 +326,11 @@ export default function LearnCoursePage() {
           </div>
         </div>
 
-        <div className="flex-1 max-w-8xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+        <div className={`flex-1 max-w-8xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-28 ${tutorTerbuka ? 'lg:pr-[31.5rem]' : ''}`}>
           <div className="flex flex-col lg:flex-row gap-8 items-start">
 
             {/* Sidebar - Material List */}
-            <div className="w-full lg:w-[21rem] flex-shrink-0 self-stretch order-2 lg:order-1">
+            <div className={`w-full lg:w-[21rem] flex-shrink-0 self-stretch order-2 lg:order-1 ${tutorTerbuka ? 'lg:hidden' : ''}`}>
               <div className="bg-white rounded-2xl shadow-keras border-2 border-black overflow-hidden lg:sticky lg:top-[9.5rem]">
                 <div className="p-4 border-b border-gray-100 bg-gray-50/50">
                   <h2 className="font-bold text-gray-900 flex items-center gap-2">
@@ -443,10 +443,10 @@ export default function LearnCoursePage() {
                       {/* Text Content */}
                       {currentMaterial.content && (
                         <div className="flex justify-between gap-10">
-                          <div className="min-w-0 flex-1">
+                          <div id={ID_ISI_MATERI} className="min-w-0 flex-1">
                             <IsiMateri key={currentMaterial.id} isi={currentMaterial.content} />
                           </div>
-                          {daftarIsi.length > 2 && (
+                          {daftarIsi.length > 2 && !tutorTerbuka && (
                             <nav aria-label="Isi materi ini" className="sticky top-40 hidden w-52 shrink-0 self-start xl:block">
                               <p className="font-bold">Di materi ini</p>
                               <ul className="mt-2 space-y-2 border-l-[3px] border-black pl-4 text-[15px] leading-snug">
@@ -485,10 +485,10 @@ export default function LearnCoursePage() {
                       {/* Action Area */}
                       <div className="flex flex-col sm:flex-row gap-4 pt-8 border-t border-gray-100">
                         <button
-                          onClick={() => setIsAIModalOpen(true)}
-                          className="flex-1 btn btn-light py-4 text-base justify-center hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200"
+                          onClick={() => setTutorTerbuka(true)}
+                          className="flex-1 btn btn-light py-4 text-base justify-center"
                         >
-                          <Sparkles className="w-5 h-5 mr-2 text-indigo-500" />
+                          <Sparkles className="w-5 h-5 mr-2" />
                           Tanya tutor AI
                         </button>
 
@@ -536,11 +536,15 @@ export default function LearnCoursePage() {
               </div>
             </div>
 
-            <AIPracticeModal
-              isOpen={isAIModalOpen}
-              onClose={() => setIsAIModalOpen(false)}
-              materialContent={currentMaterial?.content || currentMaterial?.description || ''}
-            />
+            {!isContentLocked && (
+              <TutorAI
+                key={currentMaterial.id}
+                materiId={currentMaterial.id}
+                materi={currentMaterial.content || currentMaterial.description || currentMaterial.title}
+                terbuka={tutorTerbuka}
+                ubahTerbuka={setTutorTerbuka}
+              />
+            )}
           </div>
         </div>
       </div>

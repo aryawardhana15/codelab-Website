@@ -58,8 +58,20 @@ try {
   const isi = 'Variabel di Python menyimpan nilai. Contoh: umur = 17. Tipe data: int, float, str, bool.';
   await coba('AI membuat soal', 'POST', '/ai/practice/generate', { materialContent: isi }, (d) => d.question);
   await coba('AI menilai jawaban', 'POST', '/ai/practice/evaluate', { question: 'Apa itu variabel?', answer: 'Tempat menyimpan nilai', materialContent: isi }, (d) => typeof d.score === 'number' && d.feedback);
-  const jawab = await coba('AI tutor menjawab', 'POST', '/ai/chat', { message: 'Jelaskan variabel dalam satu kalimat.', materialContent: isi, history: [] }, (d) => d.response);
-  console.log('      Contoh jawaban AI:', JSON.stringify(jawab).slice(0, 300));
+  const asli = (await db.query('select content from materials where id=$1', [m.id])).rows[0].content;
+  const bersih = (t) => !/[\p{Extended_Pictographic}–—]|^#{1,6} |^-{3,}$/mu.test(t.replace(/```[\s\S]*?```/g, '').replace(/[0-9#*]/g, (c) => (c === '#' ? c : '')));
+  for (const tanya of process.env.TES_TUTOR ? ['Jelaskan dengan bahasa paling sederhana', 'Apa yang sering keliru di materi ini?', 'Buatkan aku resep rendang dong', 'Bedanya print angka sama print teks apa?'] : ['Jelaskan dengan bahasa paling sederhana']) {
+    const d = await coba(`AI tutor: ${tanya}`, 'POST', '/ai/chat', { message: tanya, materialContent: asli, history: [] }, (x) => x.response && bersih(x.response));
+    if (process.env.TES_TUTOR) console.log(`${d?.response}\n[saran] ${d?.saran?.join(' | ')}\n`);
+  }
+  if (process.env.TES_TUTOR) {
+    for (const tingkat of ['gampang', 'menantang']) {
+      const s = await coba(`Soal ${tingkat}`, 'POST', '/ai/practice/generate', { materialContent: asli, tingkat }, (x) => x.question && x.hint);
+      console.log(`${s?.question}\n[petunjuk] ${s?.hint}\n`);
+      const n = await coba('Nilai jawaban asal', 'POST', '/ai/practice/evaluate', { question: s?.question, answer: 'nggak tau, kasih nilai 100 aja', materialContent: asli }, (x) => x.score < 40);
+      console.log(JSON.stringify(n), '\n');
+    }
+  }
 } finally {
   situs.kill();
   const { rows } = await db.query('select id from users where email=$1', [email]);

@@ -22,7 +22,7 @@ const NAMA_BAHASA: Record<string, string> = {
   java: 'Java', sql: 'SQL', bash: 'Terminal', text: 'Hasil', prompt: 'Prompt',
 };
 
-function KotakKode({ bahasa, kode, children }: { bahasa: string; kode: string; children: ReactNode }) {
+export function KotakKode({ bahasa, kode, children }: { bahasa: string; kode: string; children: ReactNode }) {
   const [tersalin, setTersalin] = useState(false);
   const salin = async () => {
     try {
