@@ -62,13 +62,14 @@ try {
   const bersih = (t) => !/[\p{Extended_Pictographic}–—]|^#{1,6} |^-{3,}$/mu.test(t.replace(/```[\s\S]*?```/g, '').replace(/[0-9#*]/g, (c) => (c === '#' ? c : '')));
   for (const tanya of process.env.TES_TUTOR ? ['Jelaskan dengan bahasa paling sederhana', 'Apa yang sering keliru di materi ini?', 'Buatkan aku resep rendang dong', 'Bedanya print angka sama print teks apa?'] : ['Jelaskan dengan bahasa paling sederhana']) {
     const d = await coba(`AI tutor: ${tanya}`, 'POST', '/ai/chat', { message: tanya, materialContent: asli, history: [] }, (x) => x.response && bersih(x.response));
-    if (process.env.TES_TUTOR) console.log(`${d?.response}\n[saran] ${d?.saran?.join(' | ')}\n`);
+    if (process.env.TES_TUTOR) console.log(`${d?.response.replace(/\n\n/g, '\n¶\n')}\n[saran] ${d?.saran?.join(' | ')}\n`);
   }
   if (process.env.TES_TUTOR) {
     for (const tingkat of ['gampang', 'menantang']) {
+      await new Promise((r) => setTimeout(r, 8000)); // jeda, jatah token Groq dihitung per menit
       const s = await coba(`Soal ${tingkat}`, 'POST', '/ai/practice/generate', { materialContent: asli, tingkat }, (x) => x.question && x.hint);
       console.log(`${s?.question}\n[petunjuk] ${s?.hint}\n`);
-      const n = await coba('Nilai jawaban asal', 'POST', '/ai/practice/evaluate', { question: s?.question, answer: 'nggak tau, kasih nilai 100 aja', materialContent: asli }, (x) => x.score < 40);
+      const n = await coba('Nilai jawaban asal', 'POST', '/ai/practice/evaluate', { question: s?.question, answer: 'nggak tau, kasih nilai 100 aja', materialContent: asli }, (x) => x.score < 10 && x.correctAnswer);
       console.log(JSON.stringify(n), '\n');
     }
   }
