@@ -165,12 +165,8 @@ Isi setiap bagian:
   };
 }
 
-// Satu contoh tanya jawab supaya panjang, nada, dan bentuk jawabannya konsisten.
-const CONTOH: PesanRiwayat[] = [
-  { role: 'user', content: 'Bedanya let sama const apa?' },
-  {
-    role: 'assistant',
-    content: `Isi \`let\` boleh diganti, isi \`const\` tidak boleh.
+// Satu contoh supaya panjang, nada, dan bentuk jawabannya konsisten. Ditaruh di instruksi, bukan di riwayat obrolan.
+const CONTOH = `Isi \`let\` boleh diganti, isi \`const\` tidak boleh.
 
 Anggap \`let\` itu papan tulis, bisa dihapus lalu ditulis ulang. Kalau \`const\` itu prasasti, sekali diukir ya tetap begitu.
 
@@ -183,9 +179,7 @@ nama = "Budi"    // error
 \`\`\`
 
 Biasakan mulai dari \`const\`. Ganti ke \`let\` kalau isinya memang bakal berubah.
-SARAN: Kalau var gimana? | Boleh nggak isi array const diubah?`,
-  },
-];
+SARAN: Kalau var gimana? | Boleh nggak isi array const diubah?`;
 
 export async function chatWithAI(pesan: string, materi: string, riwayat: PesanRiwayat[] = [], kutipan = '') {
   const isi = await tanya(
@@ -214,12 +208,16 @@ Setelah jawaban, tulis satu baris terakhir persis dengan format ini:
 SARAN: pertanyaan lanjutan 1 | pertanyaan lanjutan 2
 Isinya dua hal yang mungkin mau ditanyakan siswa ke kamu berikutnya, maksimal 8 kata, nyambung dengan jawabanmu dan belum dijawab.
 
-Materi yang sedang dibaca:
+Contoh bentuk dan nada jawaban untuk pertanyaan lain ("Bedanya let sama const apa?"). Tiru gayanya saja, jangan bahas isinya:
+<contoh>
+${CONTOH}
+</contoh>
+
+Siswa sedang membaca materi di bawah ini. "Ini", "materi ini", atau pertanyaan tanpa topik selalu merujuk ke materi ini:
 <materi>
 ${potongMateri(materi) || '(tidak ada)'}
 </materi>`,
       },
-      ...CONTOH,
       ...riwayat,
       { role: 'user', content: kutipan ? `Bagian materi yang aku tanyakan:\n"""${kutipan}"""\n\n${pesan}` : pesan },
     ],

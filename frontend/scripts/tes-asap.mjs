@@ -61,13 +61,13 @@ try {
   const asli = (await db.query('select content from materials where id=$1', [m.id])).rows[0].content;
   const bersih = (t) => !/[\p{Extended_Pictographic}–—]|^#{1,6} |^-{3,}$/mu.test(t.replace(/```[\s\S]*?```/g, '').replace(/[0-9#*]/g, (c) => (c === '#' ? c : '')));
   for (const tanya of process.env.TES_TUTOR ? ['Jelaskan dengan bahasa paling sederhana', 'Apa yang sering keliru di materi ini?', 'Buatkan aku resep rendang dong', 'Bedanya print angka sama print teks apa?'] : ['Jelaskan dengan bahasa paling sederhana']) {
-    const d = await coba(`AI tutor: ${tanya}`, 'POST', '/ai/chat', { message: tanya, materialContent: asli, history: [] }, (x) => x.response && bersih(x.response));
+    const d = await coba(`AI tutor: ${tanya}`, 'POST', '/ai/chat', { message: tanya, materialContent: asli, history: [] }, (x) => x.response && bersih(x.response) && !/\b(let|const)\b/.test(x.response));
     if (process.env.TES_TUTOR) console.log(`${d?.response.replace(/\n\n/g, '\n¶\n')}\n[saran] ${d?.saran?.join(' | ')}\n`);
   }
   if (process.env.TES_TUTOR) {
     for (const model of ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']) {
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'content-type': 'application/json' }, body: JSON.stringify({ model, messages: [{ role: 'user', content: 'hai' }], max_completion_tokens: 3000 }) });
-      console.log('JATAH', model, r.status, ['limit-requests', 'remaining-requests', 'limit-tokens', 'remaining-tokens', 'reset-tokens'].map((h) => `${h}=${r.headers.get('x-ratelimit-' + h)}`).join(' '));
+      console.log('JATAH', model, r.status, ['limit-requests', 'remaining-requests', 'limit-tokens', 'remaining-tokens', 'reset-tokens'].map((h) => `${h}: ${r.headers.get('x-ratelimit-' + h)}`).join(' '));
     }
     for (const tingkat of ['gampang', 'menantang']) {
       await new Promise((r) => setTimeout(r, 8000)); // jeda, jatah token Groq dihitung per menit
