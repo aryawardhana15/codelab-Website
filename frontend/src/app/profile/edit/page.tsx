@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import api from '@/lib/api';
 import Navbar from '@/components/Navbar';
+import GantiPassword from '@/components/GantiPassword';
 import BadgeCard from '@/components/BadgeCard';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { UserStats, Badge } from '@/types/gamification';
@@ -527,6 +528,8 @@ export default function EditProfilePage() {
               <p className="text-gray-700 leading-relaxed">{user.bio}</p>
             </div>
           )}
+
+          <GantiPassword />
         </div>
       </div>
     </ProtectedRoute>

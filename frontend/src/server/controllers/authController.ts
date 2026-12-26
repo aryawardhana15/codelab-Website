@@ -119,6 +119,24 @@ export const updateProfile = async (req: Request, res: Response): Promise<void> 
   }
 };
 
+export const changePassword = async (req: Request, res: Response): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, message: 'Unauthorized' });
+      return;
+    }
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).json({ success: false, message: errors.array()[0].msg });
+      return;
+    }
+    await authService.changePassword(req.user.userId, req.body.password_lama, req.body.password_baru);
+    res.status(200).json({ success: true, message: 'Password berhasil diganti' });
+  } catch (error: any) {
+    res.status(400).json({ success: false, message: error.message || 'Gagal mengganti password' });
+  }
+};
+
 export const logout = async (req: Request, res: Response): Promise<void> => {
   // Logout hanya perlu di frontend (clear localStorage)
   // Tapi bisa tambahkan logic blacklist token jika diperlukan

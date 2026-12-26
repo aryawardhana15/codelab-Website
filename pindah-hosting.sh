@@ -49,7 +49,13 @@ situs)
   ;;
 data)
   echo "=== DATABASE ==="
-  read -rsp "Tempel connection string Neon di sini (tidak akan terlihat), lalu Enter: " TUJUAN; echo
+  masuk_netlify
+  # Diisi pemilik di Netlify (Environment variables > DATABASE_URL). Boleh hasil salin "psql 'postgresql://...'".
+  TUJUAN=$(netlify env:get DATABASE_URL --context production 2>/dev/null | grep -oE "postgres(ql)?://[^'\" ]+" | head -1 || true)
+  if [ -z "$TUJUAN" ] && [ -t 0 ]; then
+    read -rsp "Tempel connection string Neon di sini (tidak akan terlihat), lalu Enter: " TUJUAN; echo
+  fi
+  [ -n "$TUJUAN" ] || { echo "DATABASE_URL belum ada di Netlify."; exit 1; }
   export TUJUAN
   if [ "${LEWATI_DATA:-}" != "ya" ]; then bash database/pindah-ke-neon.sh; fi
 
@@ -58,7 +64,6 @@ data)
   docker run --rm -e DATABASE_URL="$TUJUAN" -v "$PWD/frontend":/kode -w /kode node:22 node scripts/isi-materi.mjs
 
   echo "=== PASANG ==="
-  masuk_netlify
   printf 'DATABASE_URL=%s\n' "$TUJUAN" | simpan_rahasia
   netlify deploy --prod
   # Izin masuk Netlify tidak ditinggal di VPS.

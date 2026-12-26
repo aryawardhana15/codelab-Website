@@ -57,6 +57,18 @@ router.put(
   ],
   authController.updateProfile,
 );
+router.put(
+  '/password',
+  authenticate,
+  [
+    body('password_lama').isString().notEmpty().withMessage('Password lama wajib diisi'),
+    body('password_baru')
+      .isString()
+      .isLength({ min: 8, max: 72 })
+      .withMessage('Password baru minimal 8 karakter'),
+  ],
+  authController.changePassword,
+);
 router.post('/logout', authenticate, authController.logout);
 
 export default router;

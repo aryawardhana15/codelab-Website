@@ -53,10 +53,15 @@ LEMAH="role in ('admin','mentor') and (password = crypt('admin123', password) or
 DAFTAR=$(echo "select role || ' ' || email from users where $LEMAH order by 1" | ke_neon)
 if [ -n "$DAFTAR" ]; then
   echo "$DAFTAR" | sed 's/^/   /'
-  read -rp "Ketik ya untuk mengunci semua akun di atas di database baru: " JAWAB
+  if [ -t 0 ]; then read -rp "Ketik ya untuk mengunci semua akun di atas di database baru: " JAWAB
+  else
+    # Tanpa terminal: hanya akun demo yang dikunci. Akun orang asli diganti sendiri lewat halaman profil.
+    JAWAB=ya; LEMAH="$LEMAH and (email = 'admin@codelab.com' or email like '%@mentor.com')"
+    echo "   Yang dikunci hanya admin@codelab.com dan akun @mentor.com."
+  fi
   if [ "$JAWAB" = "ya" ]; then
     echo "update users set password = crypt(encode(gen_random_bytes(24), 'hex'), gen_salt('bf', 10)) where $LEMAH" | ke_neon
-    echo "   Terkunci. Buka lagi akun yang dipakai dengan database/ganti-password.sh"
+    echo "   Terkunci. Akun lain ganti password lewat halaman profil."
   fi
 else echo "   Tidak ada."; fi
 echo "Selesai. Website di VPS tidak berubah."

@@ -215,3 +215,10 @@ export const updateProfile = async (userId: number, input: UpdateProfileInput) =
   };
 };
 
+export const changePassword = async (userId: number, lama: string, baru: string): Promise<void> => {
+  const user = await User.findByPk(userId);
+  if (!user) throw new Error('User tidak ditemukan');
+  if (!(await bcrypt.compare(lama, user.password))) throw new Error('Password lama salah');
+  if (lama === baru) throw new Error('Password baru harus berbeda dari password lama');
+  await user.update({ password: await bcrypt.hash(baru, 10) });
+};
