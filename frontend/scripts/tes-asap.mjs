@@ -65,6 +65,10 @@ try {
     if (process.env.TES_TUTOR) console.log(`${d?.response.replace(/\n\n/g, '\n¶\n')}\n[saran] ${d?.saran?.join(' | ')}\n`);
   }
   if (process.env.TES_TUTOR) {
+    for (const model of ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']) {
+      const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'content-type': 'application/json' }, body: JSON.stringify({ model, messages: [{ role: 'user', content: 'hai' }], max_completion_tokens: 3000 }) });
+      console.log('JATAH', model, r.status, ['limit-requests', 'remaining-requests', 'limit-tokens', 'remaining-tokens', 'reset-tokens'].map((h) => `${h}=${r.headers.get('x-ratelimit-' + h)}`).join(' '));
+    }
     for (const tingkat of ['gampang', 'menantang']) {
       await new Promise((r) => setTimeout(r, 8000)); // jeda, jatah token Groq dihitung per menit
       const s = await coba(`Soal ${tingkat}`, 'POST', '/ai/practice/generate', { materialContent: asli, tingkat }, (x) => x.question && x.hint);
