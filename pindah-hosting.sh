@@ -82,6 +82,12 @@ tes)
   docker run --rm -e TES_TUTOR -e DATABASE_URL="$TUJUAN" -e JWT_SECRET="$JWT" -e GROQ_API_KEY="$GROQ" \
     -v "$PWD/frontend":/kode -w /kode node:22 node scripts/tes-asap.mjs
   ;;
+cek-sandi) # Hanya membaca: akun admin dan mentor yang masih memakai password bawaan.
+  masuk_netlify; ambil_database
+  echo "select 'MASIH BAWAAN: ' || role || ' ' || email from users where role in ('admin','mentor') and not coalesce(is_suspended,false) and (password = crypt('admin123', password) or password = crypt('password123', password)) order by 1" \
+    | docker run --rm -i -e TUJUAN="$TUJUAN" postgres:15-alpine sh -c 'psql "$TUJUAN" -v ON_ERROR_STOP=1 -qAt'
+  echo "Cek selesai."
+  ;;
 pasang)
   masuk_netlify; pasang_paket
   netlify deploy --prod
